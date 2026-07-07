@@ -1,0 +1,2193 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexaStore | Toko Online Amanah & Terpercaya</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              50: '#f5f7ff',
+              100: '#ebf0ff',
+              600: '#2563eb', // Indigo Blue
+              700: '#1d4ed8',
+              800: '#1e40af',
+            },
+            accent: '#f59e0b', // Amber/Gold
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    /* Hide scrollbar for Chrome, Safari and Opera */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    /* Hide scrollbar for IE, Edge and Firefox */
+    .no-scrollbar {
+      -ms-overflow-style: none;  /* IE and Edge */
+      scrollbar-width: none;  /* Firefox */
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900/90 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col pb-16 md:pb-0">
+
+  <!-- ================= BRAND NOTIFICATION TOAST ================= -->
+  <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+  <!-- ================= HEADER / NAVBAR ================= -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 transition-colors">
+    <!-- Top Utility Bar (Desktop Only) -->
+    <div class="hidden md:block bg-primary-600 text-white text-xs py-2">
+      <div class="max-w-7xl mx-auto px-4 flex justify-between items-center">
+        <p><i class="fa-solid fa-gift mr-2"></i>Promo Spesial: Gratis Ongkir seluruh Indonesia dengan kode: <span class="font-bold underline cursor-pointer" onclick="copyPromoCode('NEXAFREE')">NEXAFREE</span></p>
+        <div class="flex gap-4">
+          <a href="#" onclick="navigateTo('support')" class="hover:underline">Bantuan & Panduan</a>
+          <span class="text-white/40">|</span>
+          <a href="https://wa.me/6285609182341" target="_blank" class="hover:underline"><i class="fa-brands fa-whatsapp mr-1"></i>CS Online</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Navigation Bar -->
+    <div class="max-w-7xl mx-auto px-4 py-3 md:py-4 flex items-center justify-between gap-4">
+      <!-- Logo -->
+      <a href="#" onclick="navigateTo('home')" class="flex items-center gap-2 flex-shrink-0">
+        <div class="w-10 h-10 bg-primary-600 rounded-xl flex items-center justify-center text-white font-black text-xl shadow-lg shadow-primary-600/30">N</div>
+        <span class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-primary-600 to-indigo-500 bg-clip-text text-transparent dark:from-white dark:to-slate-300">NexaStore</span>
+      </a>
+
+      <!-- Search Bar (Desktop/Tablet) -->
+      <div class="hidden md:flex flex-1 max-w-lg relative">
+        <input type="text" id="desktop-search-input" onkeyup="handleSearch(event)" placeholder="Cari produk impianmu di sini..." class="w-full bg-slate-100 dark:bg-slate-800 text-sm pl-10 pr-4 py-2.5 rounded-full border border-transparent focus:border-primary-600 focus:bg-white dark:focus:bg-slate-950 focus:outline-none transition-all">
+        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+        <button onclick="triggerDesktopSearch()" class="absolute right-1.5 top-1/2 -translate-y-1/2 bg-primary-600 hover:bg-primary-700 text-white text-xs px-4 py-1.5 rounded-full transition">Cari</button>
+      </div>
+
+      <!-- Action Icons (Cart, Wishlist, Account, Dark Mode) -->
+      <div class="flex items-center gap-2 md:gap-4">
+        <!-- Dark Mode Toggle -->
+        <button onclick="toggleDarkMode()" class="p-2.5 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Ganti Tema">
+          <i id="dark-mode-icon" class="fa-solid fa-moon text-lg"></i>
+        </button>
+
+        <!-- Wishlist -->
+        <button onclick="navigateTo('profile', 'wishlist-tab')" class="p-2.5 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition relative" title="Favorit Saya">
+          <i class="fa-regular fa-heart text-lg"></i>
+          <span id="wishlist-badge" class="hidden absolute top-1 right-1 w-4 h-4 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center">0</span>
+        </button>
+
+        <!-- Cart Icon with Badge -->
+        <button onclick="navigateTo('cart')" class="p-2.5 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition relative" title="Keranjang Belanja">
+          <i class="fa-solid fa-bag-shopping text-lg text-slate-700 dark:text-slate-200"></i>
+          <span id="cart-badge" class="absolute top-1 right-1 w-5 h-5 bg-primary-600 text-white text-[10px] font-bold rounded-full flex items-center justify-center border-2 border-white dark:border-slate-900 shadow-sm">0</span>
+        </button>
+
+        <!-- Desktop Account Menu -->
+        <div class="hidden md:block border-l border-slate-200 dark:border-slate-800 pl-4">
+          <button onclick="openLoginModal()" id="btn-login-header" class="hidden bg-primary-600 hover:bg-primary-700 text-white text-sm font-semibold px-5 py-2 rounded-xl shadow-md shadow-primary-600/10 hover:shadow-primary-600/20 transition-all">Masuk</button>
+          <div id="user-profile-header" class="flex items-center gap-2 cursor-pointer" onclick="navigateTo('profile')">
+            <img id="header-avatar" src="Foto Profile.png" alt="Avatar" class="w-9 h-9 rounded-full object-cover ring-2 ring-primary-600/20">
+            <div class="text-left">
+              <p class="text-xs text-slate-400">Halo,</p>
+              <p id="header-username" class="text-xs font-bold truncate max-w-[80px]">Ares Setiawan</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Subbar: Search Only -->
+    <div class="md:hidden px-4 pb-3">
+      <div class="relative">
+        <input type="text" id="mobile-search-input" onkeyup="handleSearch(event)" placeholder="Cari kaos, celana, dress..." class="w-full bg-slate-100 dark:bg-slate-800 text-sm pl-10 pr-4 py-2.5 rounded-xl border border-transparent focus:border-primary-600 focus:bg-white dark:focus:bg-slate-950 focus:outline-none transition-all">
+        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MOBILE BOTTOM NAVIGATION BAR ================= -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 flex justify-around items-center py-2 text-slate-500 dark:text-slate-400 shadow-lg">
+    <button onclick="navigateTo('home')" id="mob-nav-home" class="flex flex-col items-center justify-center w-12 text-primary-600">
+      <i class="fa-solid fa-house text-lg"></i>
+      <span class="text-[10px] mt-1 font-medium">Beranda</span>
+    </button>
+    <button onclick="navigateTo('shop')" id="mob-nav-shop" class="flex flex-col items-center justify-center w-12">
+      <i class="fa-solid fa-store text-lg"></i>
+      <span class="text-[10px] mt-1 font-medium">Belanja</span>
+    </button>
+    <button onclick="navigateTo('cart')" id="mob-nav-cart" class="flex flex-col items-center justify-center w-12 relative">
+      <i class="fa-solid fa-cart-shopping text-lg"></i>
+      <span id="mob-cart-badge" class="absolute top-0 right-1 w-4 h-4 bg-primary-600 text-white text-[9px] font-bold rounded-full flex items-center justify-center">0</span>
+      <span class="text-[10px] mt-1 font-medium">Keranjang</span>
+    </button>
+    <button onclick="navigateTo('support')" id="mob-nav-support" class="flex flex-col items-center justify-center w-12">
+      <i class="fa-solid fa-circle-info text-lg"></i>
+      <span class="text-[10px] mt-1 font-medium">Bantuan</span>
+    </button>
+    <button onclick="navigateTo('profile')" id="mob-nav-profile" class="flex flex-col items-center justify-center w-12">
+      <i class="fa-solid fa-user text-lg"></i>
+      <span class="text-[10px] mt-1 font-medium">Akun</span>
+    </button>
+  </nav>
+
+  <!-- ================= MAIN CONTENT SPA CONTAINERS ================= -->
+  <main class="flex-grow">
+
+    <!-- 1. PAGE: HOME -->
+    <section id="page-home" class="spa-page">
+      <!-- Hero Carousel Section -->
+      <div class="relative bg-slate-900 text-white overflow-hidden">
+        <div class="absolute inset-0 bg-cover bg-center opacity-40 transition-all duration-700" id="hero-bg" style="background-image: url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=80')"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-900/60 to-transparent"></div>
+        <div class="relative max-w-7xl mx-auto px-4 py-20 md:py-32 flex flex-col justify-center items-start min-h-[450px]">
+          <span id="hero-badge" class="bg-primary-600 text-white text-xs font-extrabold px-3 py-1.5 rounded-full uppercase tracking-wider mb-4 animate-bounce">Koleksi Terbaru 2026</span>
+          <h1 id="hero-title" class="text-3xl md:text-6xl font-black tracking-tight max-w-xl leading-tight mb-4">Gaya Elegan Tanpa Batas</h1>
+          <p id="hero-desc" class="text-sm md:text-lg text-slate-300 max-w-md mb-8">Temukan tren busana pria, wanita, & aksesoris modern dengan kualitas premium serta harga terjangkau.</p>
+          <div class="flex flex-wrap gap-4">
+            <button onclick="navigateTo('shop')" class="bg-primary-600 hover:bg-primary-700 text-white font-bold px-8 py-3.5 rounded-xl transition shadow-lg shadow-primary-600/30 flex items-center gap-2">
+              Belanja Sekarang <i class="fa-solid fa-arrow-right"></i>
+            </button>
+            <button onclick="navigateTo('support')" class="bg-white/15 hover:bg-white/25 text-white font-semibold px-6 py-3.5 rounded-xl transition backdrop-blur-sm border border-white/20">
+              Panduan Ukuran
+            </button>
+          </div>
+          <!-- Dots Indicator -->
+          <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
+            <span onclick="setHeroSlide(0)" class="w-3 h-3 rounded-full cursor-pointer bg-white transition-all" id="dot-0"></span>
+            <span onclick="setHeroSlide(1)" class="w-3 h-3 rounded-full cursor-pointer bg-white/40 transition-all" id="dot-1"></span>
+            <span onclick="setHeroSlide(2)" class="w-3 h-3 rounded-full cursor-pointer bg-white/40 transition-all" id="dot-2"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Shortcut Circle Grid -->
+      <div class="max-w-7xl mx-auto px-4 py-8 md:py-12">
+        <h2 class="text-xl md:text-2xl font-extrabold text-slate-800 dark:text-white mb-6 flex justify-between items-center">
+          <span>Kategori Populer</span>
+        </h2>
+        <div class="grid grid-cols-4 md:grid-cols-4 gap-4 md:gap-6">
+          <div onclick="selectCategory('pria')" class="group cursor-pointer flex flex-col items-center">
+            <div class="w-16 h-16 md:w-24 md:h-24 rounded-full overflow-hidden border-2 border-transparent group-hover:border-primary-600 group-hover:scale-105 transition duration-300 shadow-md">
+              <img src="https://images.unsplash.com/photo-1488161628813-04466f872be2?auto=format&fit=crop&w=200&q=80" alt="Pria" class="w-full h-full object-cover">
+            </div>
+            <span class="text-xs md:text-sm font-bold text-slate-700 dark:text-slate-300 mt-2.5 group-hover:text-primary-600 transition">Pria</span>
+          </div>
+          <div onclick="selectCategory('wanita')" class="group cursor-pointer flex flex-col items-center">
+            <div class="w-16 h-16 md:w-24 md:h-24 rounded-full overflow-hidden border-2 border-transparent group-hover:border-primary-600 group-hover:scale-105 transition duration-300 shadow-md">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80" alt="Wanita" class="w-full h-full object-cover">
+            </div>
+            <span class="text-xs md:text-sm font-bold text-slate-700 dark:text-slate-300 mt-2.5 group-hover:text-primary-600 transition">Wanita</span>
+          </div>
+          <div onclick="selectCategory('aksesoris')" class="group cursor-pointer flex flex-col items-center">
+            <div class="w-16 h-16 md:w-24 md:h-24 rounded-full overflow-hidden border-2 border-transparent group-hover:border-primary-600 group-hover:scale-105 transition duration-300 shadow-md">
+              <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=200&q=80" alt="Aksesoris" class="w-full h-full object-cover">
+            </div>
+            <span class="text-xs md:text-sm font-bold text-slate-700 dark:text-slate-300 mt-2.5 group-hover:text-primary-600 transition">Aksesoris</span>
+          </div>
+          <div onclick="selectCategory('promo')" class="group cursor-pointer flex flex-col items-center">
+            <div class="w-16 h-16 md:w-24 md:h-24 rounded-full bg-red-100 dark:bg-red-950 flex items-center justify-center border-2 border-transparent group-hover:border-red-500 group-hover:scale-105 transition duration-300 shadow-md">
+              <i class="fa-solid fa-percent text-2xl md:text-4xl text-red-600 dark:text-red-400 animate-pulse"></i>
+            </div>
+            <span class="text-xs md:text-sm font-bold text-red-600 dark:text-red-400 mt-2.5 transition">Promo%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Flash Sale Widget (With Countdown) -->
+      <div class="max-w-7xl mx-auto px-4 py-6">
+        <div class="bg-gradient-to-r from-red-600 to-amber-500 rounded-2xl p-6 text-white flex flex-col md:flex-row justify-between items-center gap-6 shadow-xl">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center animate-pulse"><i class="fa-solid fa-bolt text-2xl"></i></div>
+            <div>
+              <h3 class="text-lg md:text-2xl font-black uppercase">Flash Sale Spesial</h3>
+              <p class="text-xs text-white/80">Koleksi pilihan dengan potongan harga hingga 60%</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold mr-2">Berakhir dalam:</span>
+            <div class="flex gap-1.5 font-mono font-bold text-lg">
+              <span id="fs-hours" class="bg-black/40 px-2 py-1 rounded">02</span>:
+              <span id="fs-mins" class="bg-black/40 px-2 py-1 rounded">59</span>:
+              <span id="fs-secs" class="bg-black/40 px-2 py-1 rounded">59</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured & Hot Products Section -->
+      <div class="max-w-7xl mx-auto px-4 py-8 md:py-12">
+        <div class="flex justify-between items-end mb-8">
+          <div>
+            <span class="text-xs font-bold text-primary-600 uppercase tracking-widest">Favorit Konsumen</span>
+            <h2 class="text-2xl md:text-3xl font-black text-slate-800 dark:text-white mt-1">Produk Unggulan</h2>
+          </div>
+          <button onclick="navigateTo('shop')" class="text-primary-600 hover:text-primary-700 font-bold text-sm flex items-center gap-1.5 group">
+            Lihat Semua <i class="fa-solid fa-angle-right transition-transform group-hover:translate-x-1"></i>
+          </button>
+        </div>
+        
+        <!-- Product Grid (Will be populated dynamically by JS) -->
+        <div id="featured-products-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6"></div>
+      </div>
+
+      <!-- Promo banner (Middle) -->
+      <div class="max-w-7xl mx-auto px-4 py-8">
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="relative rounded-2xl overflow-hidden h-[200px] group cursor-pointer shadow-lg" onclick="selectCategory('pria')">
+            <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80" alt="Pria Banner" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+            <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent flex flex-col justify-center px-8 text-white">
+              <span class="bg-amber-500 text-slate-900 text-[10px] font-bold px-2 py-1 rounded w-max mb-2 uppercase">Diskon 30%</span>
+              <h3 class="text-xl font-bold">Gaya Maskulin</h3>
+              <p class="text-xs text-slate-300 mt-1">Koleksi Chino & Kemeja Oxford</p>
+            </div>
+          </div>
+          <div class="relative rounded-2xl overflow-hidden h-[200px] group cursor-pointer shadow-lg" onclick="selectCategory('wanita')">
+            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=600&q=80" alt="Wanita Banner" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+            <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent flex flex-col justify-center px-8 text-white">
+              <span class="bg-red-500 text-white text-[10px] font-bold px-2 py-1 rounded w-max mb-2 uppercase">Beli 1 Gratis 1</span>
+              <h3 class="text-xl font-bold">Casual Elegance</h3>
+              <p class="text-xs text-slate-300 mt-1">Dress santai & perhiasan modis</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Testimonials -->
+      <div class="bg-slate-100 dark:bg-slate-950/40 transition-colors py-12 mt-12">
+        <div class="max-w-7xl mx-auto px-4">
+          <div class="text-center max-w-xl mx-auto mb-10">
+            <span class="text-xs font-bold text-primary-600 uppercase tracking-widest">Suara Pembeli</span>
+            <h2 class="text-2xl md:text-3xl font-black text-slate-800 dark:text-white mt-1">Testimoni NexaStore</h2>
+          </div>
+          <div class="grid md:grid-cols-3 gap-6">
+            <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800">
+              <div class="flex items-center gap-1 text-amber-400 mb-3">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+              <p class="text-sm text-slate-600 dark:text-slate-300 italic mb-4">"Bahan kaosnya sangat adem dan premium. Pengiriman super cepat cuma 1 hari sampai ke Bandung. Bakal langganan terus!"</p>
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-slate-200 overflow-hidden"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80" alt="Customer" class="w-full h-full object-cover"></div>
+                <div><h4 class="text-xs font-bold">Rian S.</h4><p class="text-[10px] text-slate-400">Terverifikasi Pembeli</p></div>
+              </div>
+            </div>
+            <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800">
+              <div class="flex items-center gap-1 text-amber-400 mb-3">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+              <p class="text-sm text-slate-600 dark:text-slate-300 italic mb-4">"Beli Dress Midi ini pas promo, diskonnya gila-gilaan tapi kualitasnya masih standard buatik mahal. Sangat direkomendasikan!"</p>
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-slate-200 overflow-hidden"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=100&q=80" alt="Customer" class="w-full h-full object-cover"></div>
+                <div><h4 class="text-xs font-bold">Clarissa W.</h4><p class="text-[10px] text-slate-400">Terverifikasi Pembeli</p></div>
+              </div>
+            </div>
+            <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800">
+              <div class="flex items-center gap-1 text-amber-400 mb-3">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+              </div>
+              <p class="text-sm text-slate-600 dark:text-slate-300 italic mb-4">"Fitur Lacak Pesanan sangat membantu, up-to-date. CS Whatsapp juga sangat responsif saat ditanya soal ketersediaan ukuran."</p>
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-slate-200 overflow-hidden"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=100&q=80" alt="Customer" class="w-full h-full object-cover"></div>
+                <div><h4 class="text-xs font-bold">Dian Pratama</h4><p class="text-[10px] text-slate-400">Terverifikasi Pembeli</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PAGE: SHOP (KATEGORI & PRODUK) -->
+    <section id="page-shop" class="spa-page hidden">
+      <div class="max-w-7xl mx-auto px-4 py-6">
+        <!-- Breadcrumbs -->
+        <div class="text-xs text-slate-400 flex items-center gap-2 mb-6">
+          <span class="hover:underline cursor-pointer" onclick="navigateTo('home')">Home</span>
+          <i class="fa-solid fa-angle-right"></i>
+          <span class="text-slate-700 dark:text-white font-semibold">Semua Produk</span>
+        </div>
+
+        <!-- Mobile Filter Toggle Button -->
+        <div class="lg:hidden mb-4">
+          <button onclick="toggleMobileFilter()" class="w-full bg-white dark:bg-slate-850 border border-slate-200 dark:border-slate-800 rounded-xl py-3 px-4 text-xs font-bold flex items-center justify-center gap-2 text-slate-700 dark:text-slate-200 shadow-sm transition hover:bg-slate-50">
+            <i class="fa-solid fa-sliders text-primary-600"></i> <span id="mobile-filter-btn-text">Tampilkan Filter</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col lg:flex-row gap-8">
+          <!-- Sidebar Filters (Desktop & Mobile Collapsible) -->
+          <aside id="shop-sidebar" class="hidden lg:block w-full lg:w-64 flex-shrink-0 bg-white dark:bg-slate-800/50 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 h-fit sticky top-28">
+            <div class="flex justify-between items-center mb-6">
+              <h3 class="text-base font-bold text-slate-800 dark:text-white"><i class="fa-solid fa-sliders mr-2"></i>Filter</h3>
+              <button onclick="resetFilters()" class="text-xs text-primary-600 hover:underline">Reset</button>
+            </div>
+
+            <!-- Category Filter -->
+            <div class="mb-6">
+              <h4 class="text-xs font-extrabold uppercase text-slate-400 mb-3">Kategori</h4>
+              <div class="flex flex-col gap-2">
+                <button onclick="applyCategoryFilter('semua')" id="btn-cat-semua" class="flex justify-between items-center text-sm font-semibold px-3 py-2 rounded-xl bg-primary-50 dark:bg-slate-800 text-primary-600">
+                  <span>Semua Produk</span>
+                </button>
+                <button onclick="applyCategoryFilter('pria')" id="btn-cat-pria" class="flex justify-between items-center text-sm font-medium px-3 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                  <span>Pria</span>
+                </button>
+                <button onclick="applyCategoryFilter('wanita')" id="btn-cat-wanita" class="flex justify-between items-center text-sm font-medium px-3 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                  <span>Wanita</span>
+                </button>
+                <button onclick="applyCategoryFilter('aksesoris')" id="btn-cat-aksesoris" class="flex justify-between items-center text-sm font-medium px-3 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                  <span>Aksesoris</span>
+                </button>
+                <button onclick="applyCategoryFilter('promo')" id="btn-cat-promo" class="flex justify-between items-center text-sm font-medium px-3 py-2 rounded-xl text-red-500 hover:bg-red-50 dark:hover:bg-red-950/20">
+                  <span>Promo %</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Price Range Filter -->
+            <div class="mb-6">
+              <h4 class="text-xs font-extrabold uppercase text-slate-400 mb-3">Rentang Harga (IDR)</h4>
+              <div class="flex flex-col gap-2.5">
+                <input type="number" id="min-price" placeholder="Harga Minimum" class="w-full bg-slate-100 dark:bg-slate-800 text-xs px-3 py-2 rounded-xl focus:outline-none focus:ring-1 focus:ring-primary-600">
+                <input type="number" id="max-price" placeholder="Harga Maksimum" class="w-full bg-slate-100 dark:bg-slate-800 text-xs px-3 py-2 rounded-xl focus:outline-none focus:ring-1 focus:ring-primary-600">
+                <button onclick="applyPriceFilter()" class="w-full bg-primary-600 hover:bg-primary-700 text-white text-xs font-bold py-2 rounded-xl transition">Terapkan Harga</button>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Main Shop View -->
+          <div class="flex-1">
+            <!-- Grid Controls / Sort -->
+            <div class="bg-white dark:bg-slate-800/40 px-6 py-4 rounded-2xl border border-slate-200/60 dark:border-slate-800/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+              <div class="text-sm font-medium text-slate-500">
+                Menampilkan <span id="displayed-products-count" class="font-bold text-slate-800 dark:text-white">0</span> produk
+              </div>
+              <div class="flex items-center gap-3">
+                <label for="sort-select" class="text-xs font-semibold text-slate-400 uppercase">Urutkan:</label>
+                <select id="sort-select" onchange="handleSort()" class="bg-slate-100 dark:bg-slate-800 text-sm px-3 py-2 rounded-xl focus:outline-none border-none">
+                  <option value="populer">Terpopuler</option>
+                  <option value="terbaru">Terbaru</option>
+                  <option value="termurah">Harga: Rendah ke Tinggi</option>
+                  <option value="termahal">Harga: Tinggi ke Rendah</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Dynamic Product Grid -->
+            <div id="shop-products-grid" class="grid grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6"></div>
+            
+            <!-- Empty State -->
+            <div id="shop-empty-state" class="hidden flex flex-col items-center justify-center py-20 text-center">
+              <div class="w-24 h-24 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center text-slate-400 text-3xl mb-4">
+                <i class="fa-solid fa-face-frown"></i>
+              </div>
+              <h3 class="text-lg font-bold">Produk Tidak Ditemukan</h3>
+              <p class="text-sm text-slate-400 mt-1 max-w-sm">Coba sesuaikan kata kunci atau bersihkan filter pencarian Anda.</p>
+              <button onclick="resetFilters()" class="mt-4 bg-primary-600 text-white font-bold text-xs px-6 py-2.5 rounded-xl">Bersihkan Semua Filter</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PAGE: KERANJANG BELANJA (CART) -->
+    <section id="page-cart" class="spa-page hidden">
+      <div class="max-w-4xl mx-auto px-4 py-8">
+        <h2 class="text-2xl font-black text-slate-800 dark:text-white mb-6"><i class="fa-solid fa-cart-shopping mr-3 text-primary-600"></i>Keranjang Belanja</h2>
+        
+        <div class="grid lg:grid-cols-3 gap-8">
+          <!-- Cart Items List -->
+          <div class="lg:col-span-2 flex flex-col gap-4" id="cart-items-container">
+            <!-- Dynamic Inject -->
+          </div>
+
+          <!-- Summary Side Card -->
+          <div class="bg-white dark:bg-slate-800/80 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 h-fit">
+            <h3 class="text-base font-bold mb-4">Ringkasan Belanja</h3>
+            <div class="flex justify-between text-sm text-slate-500 mb-2">
+              <span>Total Harga (<span id="cart-qty-summary">0</span> barang)</span>
+              <span id="cart-subtotal-price">Rp 0</span>
+            </div>
+            <div class="flex justify-between text-sm text-slate-500 mb-4">
+              <span>Diskon Belanja</span>
+              <span class="text-green-500" id="cart-discount-price">-Rp 0</span>
+            </div>
+            <hr class="border-slate-100 dark:border-slate-700 my-4">
+            <div class="flex justify-between text-base font-bold mb-6">
+              <span>Total Tagihan</span>
+              <span id="cart-total-price" class="text-primary-600 dark:text-primary-400">Rp 0</span>
+            </div>
+
+            <!-- Promo Input Box -->
+            <div class="mb-4">
+              <label class="text-xs font-bold text-slate-400 uppercase mb-1 block">Miliki Kode Promo?</label>
+              <div class="flex gap-2">
+                <input type="text" id="cart-promo-input" placeholder="Contoh: NEXAFREE" class="flex-1 bg-slate-100 dark:bg-slate-700 text-xs px-3 py-2 rounded-xl uppercase focus:outline-none">
+                <button onclick="applyPromoCodeAction()" class="bg-primary-600 text-white text-xs font-bold px-4 py-2 rounded-xl">Pakai</button>
+              </div>
+              <span id="promo-status" class="hidden text-[10px] mt-1 font-semibold"></span>
+            </div>
+
+            <button onclick="proceedToCheckout()" class="w-full bg-primary-600 hover:bg-primary-700 text-white font-bold py-3 rounded-xl shadow-lg shadow-primary-600/20 transition-all flex items-center justify-center gap-2">
+              Lanjut ke Checkout <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Cart Empty State -->
+        <div id="cart-empty-state" class="hidden flex flex-col items-center justify-center py-20 text-center">
+          <div class="w-24 h-24 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center text-slate-400 text-4xl mb-4">
+            <i class="fa-solid fa-cart-arrow-down"></i>
+          </div>
+          <h3 class="text-lg font-bold">Keranjangmu Masih Kosong</h3>
+          <p class="text-sm text-slate-400 mt-1 max-w-sm">Jelajahi koleksi premium kami dan temukan barang yang sesuai untukmu.</p>
+          <button onclick="navigateTo('shop')" class="mt-5 bg-primary-600 text-white font-bold text-xs px-6 py-3 rounded-xl shadow-lg shadow-primary-600/20">Belanja Sekarang</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PAGE: CHECKOUT -->
+    <section id="page-checkout" class="spa-page hidden">
+      <div class="max-w-4xl mx-auto px-4 py-8">
+        <h2 class="text-2xl font-black mb-6"><i class="fa-solid fa-cash-register mr-3 text-primary-600"></i>Checkout Pesanan</h2>
+        
+        <div class="grid lg:grid-cols-3 gap-8">
+          <!-- Form Details -->
+          <div class="lg:col-span-2 flex flex-col gap-6">
+            <!-- 1. Alamat Pengiriman -->
+            <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-100 dark:border-slate-800">
+              <h3 class="text-base font-bold mb-4 flex items-center gap-2"><span class="w-6 h-6 bg-primary-100 dark:bg-slate-700 rounded-full text-primary-600 flex items-center justify-center text-xs">1</span> Informasi Pengiriman</h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label class="text-xs font-bold text-slate-400 uppercase mb-1 block">Nama Penerima</label>
+                  <input type="text" id="co-name" placeholder="Contoh: Budi Santoso" class="w-full bg-slate-100 dark:bg-slate-900 text-sm px-4 py-2.5 rounded-xl focus:outline-none">
+                </div>
+                <div>
+                  <label class="text-xs font-bold text-slate-400 uppercase mb-1 block">Nomor HP</label>
+                  <input type="tel" id="co-phone" placeholder="Contoh: 08123456789" class="w-full bg-slate-100 dark:bg-slate-900 text-sm px-4 py-2.5 rounded-xl focus:outline-none">
+                </div>
+                <div class="md:col-span-2">
+                  <label class="text-xs font-bold text-slate-400 uppercase mb-1 block">Alamat Lengkap</label>
+                  <textarea id="co-address" rows="3" placeholder="Nama Jalan, Blok, No. Rumah, RT/RW, Kecamatan, Kota, Kode Pos" class="w-full bg-slate-100 dark:bg-slate-900 text-sm px-4 py-2.5 rounded-xl focus:outline-none"></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. Metode Pembayaran -->
+            <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-100 dark:border-slate-800">
+              <h3 class="text-base font-bold mb-4 flex items-center gap-2"><span class="w-6 h-6 bg-primary-100 dark:bg-slate-700 rounded-full text-primary-600 flex items-center justify-center text-xs">2</span> Metode Pembayaran</h3>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <!-- Transfer Bank Card -->
+                <label class="relative border-2 border-primary-600 rounded-xl p-4 flex flex-col justify-between cursor-pointer group bg-primary-50/20 dark:bg-slate-900/10" id="pay-label-tf" onclick="selectPaymentMethod('Transfer Bank')">
+                  <input type="radio" name="payment-method" id="pay-radio-tf" value="Transfer Bank" checked class="absolute top-4 right-4 text-primary-600">
+                  <div>
+                    <i class="fa-solid fa-building-columns text-xl text-primary-600 mb-2 transition-all" id="pay-icon-tf"></i>
+                    <p class="text-xs font-bold block">Transfer Bank</p>
+                  </div>
+                  <p class="text-[10px] text-slate-400 mt-1">Manual/Otomatis</p>
+                </label>
+                <!-- QRIS Card -->
+                <label class="relative border border-slate-200 dark:border-slate-700 rounded-xl p-4 flex flex-col justify-between cursor-pointer group bg-transparent" id="pay-label-qris" onclick="selectPaymentMethod('QRIS')">
+                  <input type="radio" name="payment-method" id="pay-radio-qris" value="QRIS" class="absolute top-4 right-4 text-primary-600">
+                  <div>
+                    <i class="fa-solid fa-qrcode text-xl text-slate-400 mb-2 group-hover:text-primary-600 transition-all" id="pay-icon-qris"></i>
+                    <p class="text-xs font-bold block">QRIS / E-Wallet</p>
+                  </div>
+                  <p class="text-[10px] text-slate-400 mt-1">Gopay, OVO, Dana</p>
+                </label>
+                <!-- COD Card -->
+                <label class="relative border border-slate-200 dark:border-slate-700 rounded-xl p-4 flex flex-col justify-between cursor-pointer group bg-transparent" id="pay-label-cod" onclick="selectPaymentMethod('COD')">
+                  <input type="radio" name="payment-method" id="pay-radio-cod" value="COD" class="absolute top-4 right-4 text-primary-600">
+                  <div>
+                    <i class="fa-solid fa-hand-holding-dollar text-xl text-slate-400 mb-2 group-hover:text-primary-600 transition-all" id="pay-icon-cod"></i>
+                    <p class="text-xs font-bold block">Bayar di Tempat</p>
+                  </div>
+                  <p class="text-[10px] text-slate-400 mt-1">COD (S&K Berlaku)</p>
+                </label>
+              </div>
+
+              <!-- Payment Instruction Box -->
+              <div id="payment-instruction-box" class="mt-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 text-xs text-slate-500 space-y-1 transition-all">
+                <p class="font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5"><i class="fa-solid fa-circle-info text-primary-600"></i> Petunjuk Pembayaran Transfer Bank:</p>
+                <p>Silakan transfer total tagihan Anda ke rekening <strong>BCA: 8420-111-999</strong> a/n <strong>PT NexaStore Jaya Pratama</strong>. Mohon simpan bukti transfer untuk verifikasi otomatis.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sidebar Order Summary -->
+          <div class="bg-white dark:bg-slate-800/80 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 h-fit">
+            <h3 class="text-base font-bold mb-4">Ringkasan Pesanan</h3>
+            <div id="checkout-items-list" class="flex flex-col gap-3 mb-4 max-h-[220px] overflow-y-auto no-scrollbar">
+              <!-- Dynamically populated products summary -->
+            </div>
+            <hr class="border-slate-100 dark:border-slate-700 my-4">
+            <div class="flex justify-between text-xs text-slate-500 mb-2">
+              <span>Subtotal Produk</span>
+              <span id="co-subtotal">Rp 0</span>
+            </div>
+            <div class="flex justify-between text-xs text-slate-500 mb-2">
+              <span>Ongkos Kirim</span>
+              <span id="co-ongkir">Rp 15.000</span>
+            </div>
+            <div class="flex justify-between text-xs text-slate-500 mb-2">
+              <span>Promo Diskon</span>
+              <span class="text-green-500" id="co-diskon">-Rp 0</span>
+            </div>
+            <hr class="border-slate-100 dark:border-slate-700 my-4">
+            <div class="flex justify-between text-base font-bold mb-6">
+              <span>Total Tagihan</span>
+              <span id="co-total" class="text-primary-600 dark:text-primary-400">Rp 0</span>
+            </div>
+
+            <button onclick="submitOrder()" class="w-full bg-primary-600 hover:bg-primary-700 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-primary-600/20 transition-all flex items-center justify-center gap-2">
+              <i class="fa-solid fa-lock"></i> Bayar Sekarang
+            </button>
+            <p class="text-[10px] text-slate-400 text-center mt-3"><i class="fa-solid fa-shield-halved mr-1 text-green-500"></i>Sistem Enkripsi NexaStore Aman</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PAGE: USER PROFILE / WISHLIST / ORDER HISTORY -->
+    <section id="page-profile" class="spa-page hidden">
+      <div class="max-w-4xl mx-auto px-4 py-8">
+        <div class="flex flex-col md:flex-row gap-8">
+          <!-- Profile Card Menu -->
+          <div class="w-full md:w-64 flex-shrink-0 bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-100 dark:border-slate-800 h-fit">
+            <div class="flex flex-col items-center text-center pb-6 border-b border-slate-100 dark:border-slate-700">
+              <div class="relative group">
+                <img id="profile-avatar" src="Foto Profile.png" alt="Profile" class="w-20 h-20 rounded-full object-cover border-2 border-primary-600 p-0.5">
+                <button class="absolute bottom-0 right-0 w-6 h-6 bg-primary-600 text-white text-[10px] rounded-full flex items-center justify-center hover:bg-primary-700 transition" onclick="changeAvatar()"><i class="fa-solid fa-camera"></i></button>
+              </div>
+              <h3 id="profile-name" class="font-bold text-base mt-3">Ares Setiawan</h3>
+              <p id="profile-email" class="text-xs text-slate-400">aressetiawan04@gmail.com</p>
+            </div>
+            
+            <div class="flex flex-col gap-1.5 mt-6">
+              <button onclick="switchProfileTab('info-tab')" id="tab-info-tab" class="flex items-center gap-3 text-sm font-semibold px-4 py-3 rounded-xl text-primary-600 bg-primary-50 dark:bg-slate-900/50">
+                <i class="fa-regular fa-user"></i> Detail Akun
+              </button>
+              <button onclick="switchProfileTab('wishlist-tab')" id="tab-wishlist-tab" class="flex items-center gap-3 text-sm font-medium px-4 py-3 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-900/30">
+                <i class="fa-regular fa-heart"></i> Wishlist Saya
+              </button>
+              <button onclick="switchProfileTab('orders-tab')" id="tab-orders-tab" class="flex items-center gap-3 text-sm font-medium px-4 py-3 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-900/30">
+                <i class="fa-solid fa-box-open"></i> Riwayat Pesanan
+              </button>
+              <button onclick="logoutAction()" class="flex items-center gap-3 text-sm font-medium px-4 py-3 rounded-xl text-red-500 hover:bg-red-50 dark:hover:bg-red-950/20">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i> Keluar
+              </button>
+            </div>
+          </div>
+
+          <!-- Dynamic Profile Tab Area -->
+          <div class="flex-1">
+            <!-- TAB 1: USER INFO EDIT -->
+            <div id="sub-profile-info-tab" class="profile-sub-tab space-y-6">
+              <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-100 dark:border-slate-800">
+                <h3 class="text-base font-bold mb-4">Profil Saya</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label class="text-xs font-bold text-slate-400 uppercase mb-1 block">Nama Lengkap</label>
+                    <input type="text" id="user-info-name" value="Ares Setiawan" class="w-full bg-slate-100 dark:bg-slate-900 text-sm px-4 py-2.5 rounded-xl focus:outline-none">
+                  </div>
+                  <div>
+                    <label class="text-xs font-bold text-slate-400 uppercase mb-1 block">Email</label>
+                    <input type="email" id="user-info-email" value="aressetiawan04@gmail.com" class="w-full bg-slate-100 dark:bg-slate-900 text-sm px-4 py-2.5 rounded-xl focus:outline-none">
+                  </div>
+                  <div>
+                    <label class="text-xs font-bold text-slate-400 uppercase mb-1 block">Nomor HP</label>
+                    <input type="tel" id="user-info-phone" value="05609182341" class="w-full bg-slate-100 dark:bg-slate-900 text-sm px-4 py-2.5 rounded-xl focus:outline-none">
+                  </div>
+                  <div>
+                    <label class="text-xs font-bold text-slate-400 uppercase mb-1 block">Kota / Wilayah</label>
+                    <input type="text" id="user-info-city" value="Palembang" class="w-full bg-slate-100 dark:bg-slate-900 text-sm px-4 py-2.5 rounded-xl focus:outline-none">
+                  </div>
+                </div>
+                <button onclick="saveProfileChanges()" class="mt-6 bg-primary-600 hover:bg-primary-700 text-white text-xs font-bold px-6 py-3 rounded-xl shadow-md transition">Simpan Perubahan</button>
+              </div>
+            </div>
+
+            <!-- TAB 2: WISHLIST -->
+            <div id="sub-profile-wishlist-tab" class="profile-sub-tab hidden space-y-4">
+              <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-100 dark:border-slate-800">
+                <h3 class="text-base font-bold mb-4">Koleksi Impian Anda</h3>
+                <div id="wishlist-items-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <!-- Inject dynamic wishlist items here -->
+                </div>
+                <!-- Empty state -->
+                <div id="wishlist-empty" class="hidden text-center py-10 text-slate-400">
+                  <i class="fa-regular fa-heart text-4xl mb-2"></i>
+                  <p class="text-sm">Wishlist Anda kosong. Cari produk impian Anda dan simpan di sini!</p>
+                  <button onclick="navigateTo('shop')" class="mt-4 bg-primary-600 text-white text-xs font-semibold px-4 py-2 rounded-lg">Cari Produk</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 3: ORDER HISTORY -->
+            <div id="sub-profile-orders-tab" class="profile-sub-tab hidden space-y-4">
+              <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-100 dark:border-slate-800">
+                <h3 class="text-base font-bold mb-4">Riwayat Pesanan</h3>
+                <div id="order-history-list" class="flex flex-col gap-4">
+                  <!-- Inject list of orders -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PAGE: HELP & CUSTOMER SUPPORT -->
+    <section id="page-support" class="spa-page hidden">
+      <div class="max-w-4xl mx-auto px-4 py-8">
+        <h2 class="text-2xl font-black mb-6"><i class="fa-solid fa-headset mr-3 text-primary-600"></i>Layanan Pelanggan NexaStore</h2>
+        
+        <div class="grid md:grid-cols-3 gap-6 mb-8">
+          <!-- Live Tracking Block -->
+          <div class="md:col-span-2 bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-100 dark:border-slate-800">
+            <h3 class="text-base font-bold mb-2 flex items-center gap-2"><i class="fa-solid fa-truck text-primary-600"></i> Lacak Resi Pesanan</h3>
+            <p class="text-xs text-slate-400 mb-4">Masukkan kode Order ID / Nomor Resi Anda di bawah ini untuk pemantauan real-time.</p>
+            <div class="flex gap-2">
+              <input type="text" id="tracking-input" placeholder="Contoh: NEXA-12345" class="flex-1 bg-slate-100 dark:bg-slate-900 text-sm px-4 py-2.5 rounded-xl focus:outline-none">
+              <button onclick="trackOrderAction()" class="bg-primary-600 hover:bg-primary-700 text-white text-xs font-bold px-6 py-2.5 rounded-xl transition">Lacak</button>
+            </div>
+            
+            <!-- Real-time Tracking Box -->
+            <div id="tracking-result" class="hidden mt-6 bg-slate-50 dark:bg-slate-900 p-4 rounded-xl border border-dashed border-slate-200 dark:border-slate-800">
+              <div class="flex justify-between items-center mb-4">
+                <div>
+                  <p class="text-[10px] text-slate-400">Order ID</p>
+                  <p class="text-xs font-bold" id="tr-id">NEXA-10827</p>
+                </div>
+                <div>
+                  <p class="text-[10px] text-slate-400 text-right">Status</p>
+                  <p class="text-xs font-extrabold text-green-500" id="tr-status">Diproses</p>
+                </div>
+              </div>
+              <div class="relative pl-6 border-l-2 border-primary-600 space-y-4 text-xs">
+                <!-- Timeline elements will be dynamically injected here to match true status -->
+              </div>
+
+              <!-- Product Details inside tracking dynamically loaded to resolve bug -->
+              <div class="border-t border-slate-200 dark:border-slate-700/60 mt-4 pt-4">
+                <p class="text-[10px] text-slate-400 mb-2 font-bold uppercase tracking-wider">Detail Pesanan Terlacak</p>
+                <div id="tr-items-list" class="space-y-1.5 mb-3">
+                  <!-- Dynamic tracked items -->
+                </div>
+                <div class="flex justify-between items-center text-xs border-t border-slate-200/50 dark:border-slate-700/50 pt-2">
+                  <span class="text-slate-400 font-medium">Total Pembayaran:</span>
+                  <span id="tr-total-pay" class="font-bold text-primary-600 dark:text-primary-400 text-sm">Rp 0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- WhatsApp CS Fast Contact -->
+          <div class="bg-gradient-to-br from-primary-600 to-indigo-700 text-white p-6 rounded-2xl flex flex-col justify-between shadow-lg">
+            <div>
+              <div class="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center text-lg mb-4"><i class="fa-brands fa-whatsapp"></i></div>
+              <h3 class="text-base font-bold">Butuh Bantuan Cepat?</h3>
+              <p class="text-xs text-white/80 mt-1">CS kami aktif 24/7 untuk menjawab seputar produk, ukuran, atau pengembalian.</p>
+            </div>
+            <a href="https://wa.me/6285609182341?text=Halo%20NexaStore%20Customer%20Support,%20saya%20butuh%20bantuan." target="_blank" class="w-full bg-white text-primary-600 font-bold text-center text-xs py-3 rounded-xl hover:bg-slate-100 transition shadow-md block mt-6">
+              Hubungi CS WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- Info Docs Accordion -->
+        <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-100 dark:border-slate-800">
+          <h3 class="text-base font-bold mb-4">Kebijakan & Panduan Penting</h3>
+          <div class="space-y-3">
+            <details class="group bg-slate-50 dark:bg-slate-900 rounded-xl overflow-hidden" open>
+              <summary class="flex justify-between items-center font-bold text-sm px-4 py-3.5 cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                <span>1. Kebijakan Pengembalian Produk (Refund & Retur)</span>
+                <i class="fa-solid fa-angle-down group-open:rotate-180 transition"></i>
+              </summary>
+              <div class="px-4 pb-4 pt-1 text-xs text-slate-500 space-y-2 leading-relaxed">
+                <p>NexaStore memprioritaskan kepuasan Anda. Kami menawarkan kebijakan pengembalian penuh selama 7 hari kalender terhitung sejak barang diterima.</p>
+                <ul class="list-disc pl-4 space-y-1">
+                  <li>Barang wajib dalam kondisi semula (belum dicuci, tag label harga utuh).</li>
+                  <li>Sertakan video unboxing sebagai syarat validasi klaim.</li>
+                  <li>Refund biaya kirim akan ditanggung sepenuhnya apabila kesalahan dari tim logistik kami (cacat produksi atau salah kirim barang).</li>
+                </ul>
+              </div>
+            </details>
+
+            <details class="group bg-slate-50 dark:bg-slate-900 rounded-xl overflow-hidden">
+              <summary class="flex justify-between items-center font-bold text-sm px-4 py-3.5 cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                <span>2. Panduan Ukuran Lengkap (Size Chart)</span>
+                <i class="fa-solid fa-angle-down group-open:rotate-180 transition"></i>
+              </summary>
+              <div class="px-4 pb-4 pt-1 text-xs text-slate-500 space-y-4">
+                <p>Gunakan penggaris / meteran kain untuk mengukur bagian dada Anda demi memperoleh ukuran fitting terbaik.</p>
+                <div class="overflow-x-auto">
+                  <table class="w-full text-left border-collapse text-[10px]">
+                    <thead>
+                      <tr class="bg-slate-200 dark:bg-slate-800 font-bold">
+                        <th class="p-2">Ukuran</th>
+                        <th class="p-2">Lebar Dada (cm)</th>
+                        <th class="p-2">Panjang Kaos (cm)</th>
+                        <th class="p-2">Saran Berat Badan (kg)</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                      <tr><td class="p-2 font-bold">S</td><td class="p-2">48</td><td class="p-2">68</td><td class="p-2">45 - 55</td></tr>
+                      <tr><td class="p-2 font-bold">M</td><td class="p-2">50</td><td class="p-2">70</td><td class="p-2">56 - 65</td></tr>
+                      <tr><td class="p-2 font-bold">L</td><td class="p-2">52</td><td class="p-2">72</td><td class="p-2">66 - 78</td></tr>
+                      <tr><td class="p-2 font-bold">XL</td><td class="p-2">54</td><td class="p-2">74</td><td class="p-2">79 - 90</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER SECTION ================= -->
+  <footer class="bg-white dark:bg-slate-950 text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-800 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
+      <div>
+        <a href="#" class="flex items-center gap-2 mb-4">
+          <div class="w-8 h-8 bg-primary-600 rounded-lg flex items-center justify-center text-white font-black text-lg">N</div>
+          <span class="text-lg font-black tracking-tight text-slate-800 dark:text-white">NexaStore</span>
+        </a>
+        <p class="text-xs leading-relaxed mb-4">Membangun tren gaya masa kini dengan perpaduan keindahan, kenyamanan luar biasa, dan kepuasan layanan belanja digital.</p>
+        <div class="flex gap-3">
+          <a href="https://www.instagram.com/rizzkageno4" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-primary-600 hover:text-white flex items-center justify-center transition"><i class="fa-brands fa-instagram text-sm"></i></a>
+          <a href="https://www.facebook.com/rizzbae04" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-primary-600 hover:text-white flex items-center justify-center transition"><i class="fa-brands fa-facebook-f text-sm"></i></a>
+          <a href="https://www.tiktok.com/@rizzbae04" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-primary-600 hover:text-white flex items-center justify-center transition"><i class="fa-brands fa-tiktok text-sm"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="font-bold text-slate-800 dark:text-white text-sm mb-4">Eksplorasi Belanja</h4>
+        <ul class="text-xs space-y-2.5">
+          <li><button onclick="selectCategory('pria')" class="hover:text-primary-600 transition">Koleksi Pria</button></li>
+          <li><button onclick="selectCategory('wanita')" class="hover:text-primary-600 transition">Koleksi Wanita</button></li>
+          <li><button onclick="selectCategory('aksesoris')" class="hover:text-primary-600 transition">Koleksi Aksesoris</button></li>
+          <li><button onclick="selectCategory('promo')" class="hover:text-red-500 transition">Produk Promo Diskon</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold text-slate-800 dark:text-white text-sm mb-4">Pusat Informasi</h4>
+        <ul class="text-xs space-y-2.5">
+          <li><button onclick="navigateTo('support')" class="hover:text-primary-600 transition">Lacak Pengiriman</button></li>
+          <li><button onclick="navigateTo('support')" class="hover:text-primary-600 transition">Kebijakan Pengembalian</button></li>
+          <li><button onclick="navigateTo('support')" class="hover:text-primary-600 transition">Panduan Ukuran</button></li>
+          <li><a href="https://wa.me/6285609182341" class="hover:text-primary-600 transition">Kontak Layanan CS</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold text-slate-800 dark:text-white text-sm mb-4">Dapatkan Informasi Promo</h4>
+        <p class="text-xs leading-relaxed mb-3">Ikuti newsletter kami untuk voucher diskon spesial setiap minggu.</p>
+        <div class="flex gap-1.5">
+          <input type="email" placeholder="Email Anda" class="bg-slate-100 dark:bg-slate-800 text-xs px-3 py-2 rounded-xl focus:outline-none w-full">
+          <button onclick="showToast('Berhasil mendaftar newsletter!', 'success')" class="bg-primary-600 hover:bg-primary-700 text-white text-xs font-bold px-4 py-2 rounded-xl transition">Ikut</button>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-slate-200 dark:border-slate-800 py-6 text-center text-xs max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
+      <p>&copy; 2026 NexaStore Commerce. All Rights Reserved. Made with Ares Setiawan.</p>
+      <div class="flex gap-4">
+        <a href="#" class="hover:underline">Terms & Conditions</a>
+        <a href="#" class="hover:underline">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= MODAL: QUICK VIEW / PRODUCT DETAILS ================= -->
+  <div id="quickview-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/60 flex items-center justify-center p-4 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-2xl w-full p-6 relative flex flex-col md:flex-row gap-6 animate-scale shadow-2xl">
+      <button onclick="closeQuickView()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 flex items-center justify-center transition"><i class="fa-solid fa-xmark"></i></button>
+      
+      <!-- Image Area -->
+      <div class="w-full md:w-1/2 rounded-2xl overflow-hidden aspect-square bg-slate-100">
+        <img id="qv-img" src="" alt="Product Image" class="w-full h-full object-cover">
+      </div>
+
+      <!-- Detail Area -->
+      <div class="w-full md:w-1/2 flex flex-col justify-between">
+        <div>
+          <span id="qv-badge" class="bg-red-500 text-white text-[10px] font-bold px-2 py-0.5 rounded w-max mb-1.5 inline-block uppercase">Sale</span>
+          <h3 id="qv-title" class="text-lg md:text-xl font-black mb-1">Nama Produk</h3>
+          <p id="qv-category" class="text-xs text-slate-400 capitalize mb-3">Pria</p>
+          <div class="flex items-center gap-1 text-amber-400 text-xs mb-3">
+            <i class="fa-solid fa-star"></i>
+            <span class="text-slate-500 dark:text-slate-300 ml-1" id="qv-rating">4.8 (120 Ulasan)</span>
+          </div>
+          <div class="flex items-baseline gap-2 mb-4">
+            <span id="qv-price" class="text-lg font-black text-primary-600 dark:text-primary-400">Rp 0</span>
+            <span id="qv-oldprice" class="text-xs text-slate-400 line-through">Rp 0</span>
+          </div>
+          
+          <!-- Size selection -->
+          <div class="mb-4">
+            <label class="text-xs font-bold text-slate-400 uppercase mb-2 block">Pilih Ukuran:</label>
+            <div class="flex gap-2" id="qv-sizes-container">
+              <!-- Dynamically populated size buttons -->
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <button onclick="addToCartFromQuickView()" class="w-full bg-primary-600 hover:bg-primary-700 text-white font-bold py-3 rounded-xl shadow-lg shadow-primary-600/10 transition-all flex items-center justify-center gap-2">
+            <i class="fa-solid fa-cart-plus"></i> Tambah Ke Keranjang
+          </button>
+          <button onclick="toggleWishlistAction()" id="qv-btn-wish" class="w-full border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-bold py-2.5 rounded-xl transition flex items-center justify-center gap-2">
+            <i class="fa-regular fa-heart"></i> Tambah ke Wishlist
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: LOGIN / REGISTER ================= -->
+  <div id="login-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-black/60 flex items-center justify-center p-4 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-sm w-full p-6 relative animate-scale shadow-2xl">
+      <button onclick="closeLoginModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 flex items-center justify-center transition"><i class="fa-solid fa-xmark"></i></button>
+      
+      <div class="text-center mb-6">
+        <div class="w-12 h-12 bg-primary-600 text-white font-black text-xl rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-lg shadow-primary-600/30">N</div>
+        <h3 class="text-lg font-black" id="auth-title">Selamat Datang Kembali</h3>
+        <p class="text-xs text-slate-400 mt-1" id="auth-subtitle">Masuk untuk menikmati pengalaman belanja terbaik.</p>
+      </div>
+
+      <!-- Auth Form -->
+      <form onsubmit="handleAuthSubmit(event)" class="space-y-4">
+        <div>
+          <label class="text-xs font-bold text-slate-400 uppercase mb-1 block">Alamat Email</label>
+          <input type="email" id="auth-email" required placeholder="Contoh: user@gmail.com" class="w-full bg-slate-100 dark:bg-slate-900 text-sm px-4 py-2.5 rounded-xl focus:outline-none">
+        </div>
+        <div>
+          <label class="text-xs font-bold text-slate-400 uppercase mb-1 block">Kata Sandi</label>
+          <input type="password" id="auth-password" required placeholder="Minimal 6 karakter" class="w-full bg-slate-100 dark:bg-slate-900 text-sm px-4 py-2.5 rounded-xl focus:outline-none">
+        </div>
+
+        <button type="submit" id="auth-btn-submit" class="w-full bg-primary-600 hover:bg-primary-700 text-white font-bold py-3 rounded-xl transition shadow-lg shadow-primary-600/20">Masuk Akun</button>
+      </form>
+
+      <div class="text-center mt-6 pt-4 border-t border-slate-100 dark:border-slate-700">
+        <p class="text-xs text-slate-500" id="auth-toggle-desc">Belum punya akun? <span onclick="toggleAuthMode()" class="text-primary-600 font-bold cursor-pointer hover:underline">Daftar Sekarang</span></p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ================= JAVASCRIPT LOGIC ENGINE ================= -->
+  <script>
+    // ----------------- DUMMY PRODUCTS DATA -----------------
+    const products = [
+      {
+        id: 1,
+        name: "Casual Oxford Hoodie Premium",
+        price: 249000,
+        oldPrice: 389000,
+        category: "pria",
+        image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=500&q=80",
+        rating: 4.9,
+        reviewsCount: 245,
+        sizes: ["S", "M", "L", "XL"],
+        badges: ["Sale", "Hot"]
+      },
+      {
+        id: 2,
+        name: "Flannel Classic Shirt Modern",
+        price: 189000,
+        oldPrice: 249000,
+        category: "pria",
+        image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=500&q=80",
+        rating: 4.8,
+        reviewsCount: 189,
+        sizes: ["M", "L", "XL"],
+        badges: ["New"]
+      },
+      {
+        id: 3,
+        name: "Chino Slimfit Trouser Carbon",
+        price: 219000,
+        oldPrice: 299000,
+        category: "pria",
+        image: "https://images.unsplash.com/photo-1473968512647-3e447244af8f?auto=format&fit=crop&w=500&q=80",
+        rating: 4.7,
+        reviewsCount: 104,
+        sizes: ["M", "L", "XL"],
+        badges: []
+      },
+      {
+        id: 4,
+        name: "Floral Midi Dress Elegant",
+        price: 349000,
+        oldPrice: 499000,
+        category: "wanita",
+        image: "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=500&q=80",
+        rating: 5.0,
+        reviewsCount: 312,
+        sizes: ["S", "M", "L"],
+        badges: ["Sale", "Hot"]
+      },
+      {
+        id: 5,
+        name: "Retro Golden Accent Sunglasses",
+        price: 99000,
+        oldPrice: 159000,
+        category: "wanita",
+        image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=500&q=80",
+        rating: 4.6,
+        reviewsCount: 88,
+        sizes: ["All Size"],
+        badges: []
+      },
+      {
+        id: 6,
+        name: "White Minimalist Street Sneakers",
+        price: 429000,
+        oldPrice: 599000,
+        category: "aksesoris",
+        image: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=500&q=80",
+        rating: 4.9,
+        reviewsCount: 420,
+        sizes: ["S", "M", "L"],
+        badges: ["Hot"]
+      },
+      {
+        id: 7,
+        name: "Eco-Friendly Canvas Backpack",
+        price: 179000,
+        oldPrice: 249000,
+        category: "aksesoris",
+        image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=500&q=80",
+        rating: 4.7,
+        reviewsCount: 75,
+        sizes: ["All Size"],
+        badges: ["Sale"]
+      },
+      {
+        id: 8,
+        name: "Premium Linen Blazer",
+        price: 499000,
+        oldPrice: 699000,
+        category: "wanita",
+        image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=500&q=80",
+        rating: 4.8,
+        reviewsCount: 64,
+        sizes: ["M", "L"],
+        badges: ["New"]
+      }
+    ];
+
+    // ----------------- CAROUSEL SLIDES -----------------
+    const heroSlides = [
+      {
+        bg: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=80",
+        badge: "Koleksi Terbaru 2026",
+        title: "Gaya Elegan Tanpa Batas",
+        desc: "Temukan tren busana pria, wanita, & aksesoris modern dengan kualitas premium serta harga terjangkau."
+      },
+      {
+        bg: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=80",
+        badge: "Diskon Pertengahan Tahun",
+        title: "Promo Mega Sale Hingga 60%",
+        desc: "Dapatkan item fashion favorit dengan harga terpangkas fantastis khusus minggu ini saja."
+      },
+      {
+        bg: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=80",
+        badge: "Opsi Ramah Lingkungan",
+        title: "Perjalanan Gaya Berkelanjutan",
+        desc: "Dibuat menggunakan 100% serat katun organik pilihan untuk masa depan bumi yang sehat."
+      }
+    ];
+
+    // ----------------- STATE MANAGEMENT -----------------
+    let cart = [];
+    let wishlist = [];
+    let orders = [
+      {
+        id: "NEXA-10827",
+        date: "14 Juni 2026",
+        items: [
+          { name: "Flannel Classic Shirt Modern", qty: 1, price: 189000, size: "M" }
+        ],
+        subtotal: 189000,
+        ongkir: 15000,
+        discount: 0,
+        total: 204000,
+        status: "Diproses"
+      },
+      {
+        id: "NEXA-09281",
+        date: "10 Juni 2026",
+        items: [
+          { name: "Retro Golden Accent Sunglasses", qty: 2, price: 99000, size: "All Size" }
+        ],
+        subtotal: 198000,
+        ongkir: 15000,
+        discount: 0,
+        total: 213000,
+        status: "Dikirim"
+      },
+      {
+        id: "NEXA-08122",
+        date: "01 Juni 2026",
+        items: [
+          { name: "White Minimalist Street Sneakers", qty: 1, price: 429000, size: "L" }
+        ],
+        subtotal: 429000,
+        ongkir: 15000,
+        discount: 0,
+        total: 444000,
+        status: "Selesai"
+      }
+    ];
+    let selectedQuickViewProduct = null;
+    let selectedQuickViewSize = "";
+    let isUserLoggedIn = true; // Default true so the user is directly authenticated
+    let currentHeroSlideIndex = 0;
+    
+    // Filters state
+    let activeCategory = "semua";
+    let minPriceVal = null;
+    let maxPriceVal = null;
+    let activeSort = "populer";
+    let activeSearchText = "";
+
+    // Apply coupon
+    let activePromoDiscount = 0;
+    let activePromoCode = "";
+
+    // ----------------- MAIN INITIALIZATION -----------------
+    window.addEventListener("DOMContentLoaded", () => {
+      renderFeaturedProducts();
+      selectCategory('semua'); // Synchronize & apply default active categories with styles on start
+      updateBadges();
+      startFlashSaleCountdown();
+      startHeroAutoPlay();
+      updateAuthHeaderState();
+    });
+
+    // ----------------- AUTO RECURRING PROCESSES -----------------
+    function startHeroAutoPlay() {
+      setInterval(() => {
+        setHeroSlide((currentHeroSlideIndex + 1) % heroSlides.length);
+      }, 6000);
+    }
+
+    function setHeroSlide(idx) {
+      currentHeroSlideIndex = idx;
+      const bg = document.getElementById("hero-bg");
+      const badge = document.getElementById("hero-badge");
+      const title = document.getElementById("hero-title");
+      const desc = document.getElementById("hero-desc");
+
+      // Update contents
+      bg.style.backgroundImage = `url('${heroSlides[idx].bg}')`;
+      badge.textContent = heroSlides[idx].badge;
+      title.textContent = heroSlides[idx].title;
+      desc.textContent = heroSlides[idx].desc;
+
+      // Update dots
+      for(let i=0; i<3; i++) {
+        const dot = document.getElementById(`dot-${i}`);
+        if(i === idx) {
+          dot.classList.add("bg-white");
+          dot.classList.remove("bg-white/40");
+        } else {
+          dot.classList.remove("bg-white");
+          dot.classList.add("bg-white/40");
+        }
+      }
+    }
+
+    function startFlashSaleCountdown() {
+      let duration = 3 * 60 * 60; // 3 Hours
+      setInterval(() => {
+        duration--;
+        if (duration < 0) duration = 3 * 60 * 60; // restart
+        const hours = Math.floor(duration / 3600);
+        const mins = Math.floor((duration % 3600) / 60);
+        const secs = duration % 60;
+
+        document.getElementById("fs-hours").textContent = String(hours).padStart(2, '0');
+        document.getElementById("fs-mins").textContent = String(mins).padStart(2, '0');
+        document.getElementById("fs-secs").textContent = String(secs).padStart(2, '0');
+      }, 1000);
+    }
+
+    // ----------------- RENDER ENGINE -----------------
+    function generateProductCard(prod) {
+      const hasSale = prod.badges.includes("Sale");
+      const discountPercentage = hasSale ? Math.round(((prod.oldPrice - prod.price) / prod.oldPrice) * 100) : 0;
+      
+      let badgesHtml = "";
+      prod.badges.forEach(b => {
+        const colorClass = b === 'Sale' ? 'bg-red-500' : b === 'New' ? 'bg-emerald-500' : 'bg-amber-500';
+        badgesHtml += `<span class="${colorClass} text-white text-[9px] font-extrabold px-2 py-0.5 rounded uppercase tracking-wider">${b}</span>`;
+      });
+
+      return `
+        <div class="group bg-white dark:bg-slate-800 rounded-2xl overflow-hidden border border-slate-100 dark:border-slate-800/80 hover:shadow-xl hover:shadow-slate-200/50 dark:hover:shadow-black/20 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+          <div class="relative aspect-square overflow-hidden bg-slate-100">
+            <img src="${prod.image}" alt="${prod.name}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+            <div class="absolute top-2.5 left-2.5 flex flex-wrap gap-1">
+              ${badgesHtml}
+            </div>
+            <!-- Quick View overlay button for desktop -->
+            <button onclick="openQuickView(${prod.id})" class="hidden md:flex absolute bottom-3 left-1/2 -translate-x-1/2 bg-white/90 dark:bg-slate-900/90 hover:bg-primary-600 hover:text-white backdrop-blur-sm text-slate-800 dark:text-white font-semibold text-xs px-4 py-2 rounded-xl transition duration-200 items-center gap-1.5 shadow-md">
+              <i class="fa-solid fa-eye"></i> Detail
+            </button>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div onclick="openQuickView(${prod.id})" class="cursor-pointer">
+              <span class="text-[10px] text-slate-400 capitalize font-medium">${prod.category}</span>
+              <h3 class="text-xs md:text-sm font-bold text-slate-800 dark:text-slate-100 hover:text-primary-600 transition line-clamp-2 mt-0.5 min-h-[40px]">${prod.name}</h3>
+              <div class="flex items-center gap-1 text-amber-400 text-[10px] mt-1.5">
+                <i class="fa-solid fa-star"></i>
+                <span class="text-slate-500 dark:text-slate-400 ml-0.5 font-medium">${prod.rating} (${prod.reviewsCount})</span>
+              </div>
+            </div>
+            
+            <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-700/60 flex items-center justify-between gap-2">
+              <div>
+                <span class="block text-xs md:text-sm font-black text-primary-600 dark:text-primary-400">Rp ${prod.price.toLocaleString("id-ID")}</span>
+                ${hasSale ? `<span class="block text-[10px] text-slate-400 line-through">Rp ${prod.oldPrice.toLocaleString("id-ID")}</span>` : ''}
+              </div>
+              <button onclick="openQuickView(${prod.id})" class="w-8 h-8 rounded-xl bg-primary-50 dark:bg-slate-700 hover:bg-primary-600 group-hover:bg-primary-600 text-primary-600 dark:text-primary-200 group-hover:text-white flex items-center justify-center transition duration-300 shadow-sm" title="Beli">
+                <i class="fa-solid fa-cart-shopping text-xs"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFeaturedProducts() {
+      const grid = document.getElementById("featured-products-grid");
+      const featured = products.slice(0, 4); // Take first 4 items for featured
+      grid.innerHTML = featured.map(prod => generateProductCard(prod)).join("");
+    }
+
+    function renderShopProducts() {
+      const grid = document.getElementById("shop-products-grid");
+      const countLabel = document.getElementById("displayed-products-count");
+      const emptyState = document.getElementById("shop-empty-state");
+
+      // Apply Filters
+      let filtered = [...products];
+
+      // 1. Category Filter
+      if (activeCategory !== "semua") {
+        if (activeCategory === "promo") {
+          filtered = filtered.filter(p => p.badges.includes("Sale"));
+        } else {
+          filtered = filtered.filter(p => p.category === activeCategory);
+        }
+      }
+
+      // 2. Price Filter
+      if (minPriceVal !== null) {
+        filtered = filtered.filter(p => p.price >= minPriceVal);
+      }
+      if (maxPriceVal !== null) {
+        filtered = filtered.filter(p => p.price <= maxPriceVal);
+      }
+
+      // 3. Search Filter
+      if (activeSearchText !== "") {
+        const query = activeSearchText.toLowerCase();
+        filtered = filtered.filter(p => p.name.toLowerCase().includes(query) || p.category.toLowerCase().includes(query));
+      }
+
+      // 4. Sort
+      if (activeSort === "populer") {
+        filtered.sort((a, b) => b.rating - a.rating);
+      } else if (activeSort === "terbaru") {
+        filtered.sort((a, b) => b.id - a.id); // higher IDs treated as newer
+      } else if (activeSort === "termurah") {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (activeSort === "termahal") {
+        filtered.sort((a, b) => b.price - a.price);
+      }
+
+      countLabel.textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+      } else {
+        emptyState.classList.add("hidden");
+        grid.innerHTML = filtered.map(prod => generateProductCard(prod)).join("");
+      }
+    }
+
+    // ----------------- TOAST MANAGER -----------------
+    function showToast(message, type = "success") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      
+      const colors = {
+        success: "bg-emerald-500 border-emerald-600 text-white",
+        error: "bg-red-500 border-red-600 text-white",
+        info: "bg-primary-600 border-primary-700 text-white"
+      };
+
+      const icon = {
+        success: "fa-circle-check",
+        error: "fa-circle-exclamation",
+        info: "fa-circle-info"
+      };
+
+      toast.className = `flex items-center gap-3 px-5 py-3.5 rounded-2xl shadow-xl border ${colors[type]} animate-slide-in pointer-events-auto`;
+      toast.innerHTML = `
+        <i class="fa-solid ${icon[type]} text-lg"></i>
+        <span class="text-xs font-bold leading-tight">${message}</span>
+      `;
+
+      container.appendChild(toast);
+
+      // Auto dismiss
+      setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-2");
+        toast.style.transition = "all 0.4s ease";
+        setTimeout(() => toast.remove(), 400);
+      }, 3500);
+    }
+
+    // ----------------- SPA ROUTING SYSTEM -----------------
+    function navigateTo(pageId, extraParam = null) {
+      // Hide all pages
+      document.querySelectorAll(".spa-page").forEach(page => page.classList.add("hidden"));
+      
+      // Reset active bottom navigation classes (mobile)
+      document.querySelectorAll("nav button").forEach(btn => {
+        btn.classList.remove("text-primary-600");
+        btn.classList.add("text-slate-500", "dark:text-slate-400");
+      });
+
+      // Show requested page
+      const requestedPage = document.getElementById(`page-${pageId}`);
+      if (requestedPage) {
+        requestedPage.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // Highlight active mobile button
+      const activeMobileNav = document.getElementById(`mob-nav-${pageId}`);
+      if (activeMobileNav) {
+        activeMobileNav.classList.add("text-primary-600");
+        activeMobileNav.classList.remove("text-slate-500", "dark:text-slate-400");
+      }
+
+      // Special action hooks
+      if (pageId === 'cart') {
+        renderCart();
+      } else if (pageId === 'profile') {
+        if (!isUserLoggedIn) {
+          openLoginModal();
+          navigateTo('home');
+          return;
+        }
+        if (extraParam) {
+          switchProfileTab(extraParam);
+        } else {
+          switchProfileTab('info-tab');
+        }
+      }
+
+      // Clear search inputs ONLY when navigating to pages OTHER than the shop or home
+      if (pageId !== 'shop' && pageId !== 'home') {
+        document.getElementById("desktop-search-input").value = "";
+        document.getElementById("mobile-search-input").value = "";
+        activeSearchText = "";
+      }
+    }
+
+    // ----------------- FILTERS & CATEGORIES -----------------
+    function selectCategory(cat) {
+      activeCategory = cat;
+      
+      // Mark active buttons inside sidebar Shop
+      document.querySelectorAll("[id^='btn-cat-']").forEach(btn => {
+        btn.className = "flex justify-between items-center text-sm font-medium px-3 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 w-full";
+      });
+
+      const selectedBtn = document.getElementById(`btn-cat-${cat}`);
+      if (selectedBtn) {
+        if (cat === 'promo') {
+          selectedBtn.className = "flex justify-between items-center text-sm font-extrabold px-3 py-2 rounded-xl text-white bg-red-500 w-full";
+        } else {
+          selectedBtn.className = "flex justify-between items-center text-sm font-extrabold px-3 py-2 rounded-xl text-white bg-primary-600 w-full";
+        }
+      }
+
+      // Navigate only if we are not already on the shop page to prevent infinite loops
+      const currentTab = document.querySelector(".spa-page:not(.hidden)")?.id;
+      if (currentTab !== 'page-shop') {
+        navigateTo('shop');
+      }
+      
+      renderShopProducts();
+
+      // Automatically collapse filter panel on mobile when category is changed
+      if (window.innerWidth < 1024) {
+        const sidebar = document.getElementById("shop-sidebar");
+        if (sidebar && !sidebar.classList.contains("hidden")) {
+          sidebar.classList.add("hidden");
+          const btnText = document.getElementById("mobile-filter-btn-text");
+          if (btnText) btnText.textContent = "Tampilkan Filter";
+        }
+      }
+    }
+
+    // ----------------- FILTER CONTROLS -----------------
+    function applyCategoryFilter(cat) {
+      selectCategory(cat);
+    }
+
+    function applyPriceFilter() {
+      const min = document.getElementById("min-price").value;
+      const max = document.getElementById("max-price").value;
+
+      const minVal = min ? parseFloat(min) : null;
+      const maxVal = max ? parseFloat(max) : null;
+
+      // Price range validation check
+      if (minVal !== null && maxVal !== null && minVal > maxVal) {
+        showToast("Harga minimum tidak boleh lebih besar dari harga maksimum!", "error");
+        return;
+      }
+
+      minPriceVal = minVal;
+      maxPriceVal = maxVal;
+
+      renderShopProducts();
+      showToast("Rentang harga berhasil diterapkan!", "info");
+
+      // Automatically collapse mobile filter sidebar on successful apply
+      if (window.innerWidth < 1024) {
+        const sidebar = document.getElementById("shop-sidebar");
+        if (sidebar) sidebar.classList.add("hidden");
+        const btnText = document.getElementById("mobile-filter-btn-text");
+        if (btnText) btnText.textContent = "Tampilkan Filter";
+      }
+    }
+
+    function handleSort() {
+      activeSort = document.getElementById("sort-select").value;
+      renderShopProducts();
+    }
+
+    // Dynamic Payment Method Selection Style Changer & Instructions
+    function selectPaymentMethod(method) {
+      // Check the corresponding radio button
+      if (method === 'Transfer Bank') {
+        document.getElementById('pay-radio-tf').checked = true;
+      } else if (method === 'QRIS') {
+        document.getElementById('pay-radio-qris').checked = true;
+      } else if (method === 'COD') {
+        document.getElementById('pay-radio-cod').checked = true;
+      }
+
+      // Reset all label card styles
+      const tfLabel = document.getElementById('pay-label-tf');
+      const qrisLabel = document.getElementById('pay-label-qris');
+      const codLabel = document.getElementById('pay-label-cod');
+
+      const tfIcon = document.getElementById('pay-icon-tf');
+      const qrisIcon = document.getElementById('pay-icon-qris');
+      const codIcon = document.getElementById('pay-icon-cod');
+
+      tfLabel.className = "relative border border-slate-200 dark:border-slate-700 rounded-xl p-4 flex flex-col justify-between cursor-pointer group bg-transparent";
+      qrisLabel.className = "relative border border-slate-200 dark:border-slate-700 rounded-xl p-4 flex flex-col justify-between cursor-pointer group bg-transparent";
+      codLabel.className = "relative border border-slate-200 dark:border-slate-700 rounded-xl p-4 flex flex-col justify-between cursor-pointer group bg-transparent";
+
+      tfIcon.className = "fa-solid fa-building-columns text-xl text-slate-400 mb-2 group-hover:text-primary-600 transition-all";
+      qrisIcon.className = "fa-solid fa-qrcode text-xl text-slate-400 mb-2 group-hover:text-primary-600 transition-all";
+      codIcon.className = "fa-solid fa-hand-holding-dollar text-xl text-slate-400 mb-2 group-hover:text-primary-600 transition-all";
+
+      // Apply active style & dynamic instructions to selected method
+      const instrBox = document.getElementById('payment-instruction-box');
+      if (method === 'Transfer Bank') {
+        tfLabel.className = "relative border-2 border-primary-600 rounded-xl p-4 flex flex-col justify-between cursor-pointer group bg-primary-50/20 dark:bg-slate-900/10";
+        tfIcon.className = "fa-solid fa-building-columns text-xl text-primary-600 mb-2";
+        instrBox.innerHTML = `
+          <p class="font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5"><i class="fa-solid fa-circle-info text-primary-600"></i> Petunjuk Pembayaran Transfer Bank:</p>
+          <p>Silakan transfer total tagihan Anda ke rekening <strong>BCA: 8420-111-999</strong> a/n <strong>PT NexaStore Jaya Pratama</strong>. Mohon simpan bukti transaksi untuk verifikasi otomatis.</p>
+        `;
+      } else if (method === 'QRIS') {
+        qrisLabel.className = "relative border-2 border-primary-600 rounded-xl p-4 flex flex-col justify-between cursor-pointer group bg-primary-50/20 dark:bg-slate-900/10";
+        qrisIcon.className = "fa-solid fa-qrcode text-xl text-primary-600 mb-2";
+        instrBox.innerHTML = `
+          <p class="font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5"><i class="fa-solid fa-circle-info text-primary-600"></i> Petunjuk Pembayaran QRIS / E-Wallet:</p>
+          <p>Kode QRIS dinamis berstandar nasional akan digenerasikan setelah Anda menekan tombol "Bayar Sekarang". Anda dapat memindai menggunakan GoPay, OVO, Dana, LinkAja, atau m-Banking Anda.</p>
+        `;
+      } else if (method === 'COD') {
+        codLabel.className = "relative border-2 border-primary-600 rounded-xl p-4 flex flex-col justify-between cursor-pointer group bg-primary-50/20 dark:bg-slate-900/10";
+        codIcon.className = "fa-solid fa-hand-holding-dollar text-xl text-primary-600 mb-2";
+        instrBox.innerHTML = `
+          <p class="font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5"><i class="fa-solid fa-circle-info text-primary-600"></i> Syarat & Ketentuan Bayar di Tempat (COD):</p>
+          <p>Harap siapkan uang tunai pas sebesar nilai tagihan sebelum kurir tiba. Pastikan nomor HP Anda selalu aktif agar kurir NexaExpress dapat menghubungi Anda dengan mudah.</p>
+        `;
+      }
+    }
+
+    function resetFilters() {
+      activeCategory = "semua";
+      minPriceVal = null;
+      maxPriceVal = null;
+      activeSort = "populer";
+      activeSearchText = "";
+
+      document.getElementById("min-price").value = "";
+      document.getElementById("max-price").value = "";
+      document.getElementById("sort-select").value = "populer";
+      document.getElementById("desktop-search-input").value = "";
+      document.getElementById("mobile-search-input").value = "";
+
+      selectCategory('semua');
+    }
+
+    // Toggle Collapsible Mobile Sidebar Filter Panel
+    function toggleMobileFilter() {
+      const sidebar = document.getElementById("shop-sidebar");
+      const btnText = document.getElementById("mobile-filter-btn-text");
+      if (sidebar.classList.contains("hidden")) {
+        sidebar.classList.remove("hidden");
+        btnText.textContent = "Sembunyikan Filter";
+      } else {
+        sidebar.classList.add("hidden");
+        btnText.textContent = "Tampilkan Filter";
+      }
+    }
+
+    // ----------------- LIVE SEARCH LOGIC -----------------
+    function handleSearch(event) {
+      const searchVal = event.target.value;
+      activeSearchText = searchVal;
+      
+      // Synchronize input fields
+      document.getElementById("desktop-search-input").value = searchVal;
+      document.getElementById("mobile-search-input").value = searchVal;
+
+      // Auto routing directly to shop tab for quick responsiveness
+      const activeTab = document.querySelector(".spa-page:not(.hidden)")?.id;
+      if (activeTab !== 'page-shop') {
+        navigateTo('shop');
+        // Re-inject search queries specifically to inputs to ensure they aren't lost
+        document.getElementById("desktop-search-input").value = searchVal;
+        document.getElementById("mobile-search-input").value = searchVal;
+      }
+      renderShopProducts();
+    }
+
+    // Trigger search manually for the desktop "Cari" button
+    function triggerDesktopSearch() {
+      const searchVal = document.getElementById("desktop-search-input").value;
+      activeSearchText = searchVal;
+      
+      // Sync mobile input text
+      document.getElementById("mobile-search-input").value = searchVal;
+
+      const activeTab = document.querySelector(".spa-page:not(.hidden)")?.id;
+      if (activeTab !== 'page-shop') {
+        navigateTo('shop');
+        document.getElementById("desktop-search-input").value = searchVal;
+        document.getElementById("mobile-search-input").value = searchVal;
+      }
+      renderShopProducts();
+    }
+
+    // ----------------- COOP / PROMO UTILITIES -----------------
+    function copyPromoCode(code) {
+      const el = document.createElement('textarea');
+      el.value = code;
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand('copy');
+      document.body.removeChild(el);
+      if (code.startsWith("NEXA-")) {
+        showToast(`Order ID ${code} disalin ke clipboard!`, 'success');
+      } else {
+        showToast(`Promo ${code} disalin ke clipboard!`, 'success');
+      }
+    }
+
+    function applyPromoCodeAction() {
+      const val = document.getElementById("cart-promo-input").value.trim().toUpperCase();
+      const statusLabel = document.getElementById("promo-status");
+
+      if (val === "NEXAFREE") {
+        activePromoDiscount = 15000;
+        activePromoCode = "NEXAFREE";
+        statusLabel.textContent = "KODE PROMO BERHASIL DIGUNAKAN! (Potongan Rp 15.000)";
+        statusLabel.className = "block text-[10px] mt-1 font-semibold text-green-500";
+        showToast("Diskon NEXAFREE berhasil digunakan!", "success");
+      } else {
+        activePromoDiscount = 0;
+        activePromoCode = "";
+        statusLabel.textContent = "KODE PROMO TIDAK VALID";
+        statusLabel.className = "block text-[10px] mt-1 font-semibold text-red-500";
+        showToast("Kode promo salah atau kadaluwarsa", "error");
+      }
+      renderCart();
+    }
+
+    // ----------------- PRODUCT QUICK VIEW / DETAILS -----------------
+    function openQuickView(prodId) {
+      const prod = products.find(p => p.id === prodId);
+      if (!prod) return;
+
+      selectedQuickViewProduct = prod;
+      selectedQuickViewSize = prod.sizes[0]; // Auto pick first size
+
+      document.getElementById("qv-img").src = prod.image;
+      document.getElementById("qv-title").textContent = prod.name;
+      document.getElementById("qv-category").textContent = prod.category;
+      document.getElementById("qv-rating").innerHTML = `<i class="fa-solid fa-star"></i> ${prod.rating} (${prod.reviewsCount} Ulasan)`;
+      document.getElementById("qv-price").textContent = `Rp ${prod.price.toLocaleString("id-ID")}`;
+      
+      const qvBadge = document.getElementById("qv-badge");
+      const hasSale = prod.badges.includes("Sale");
+      if (hasSale) {
+        qvBadge.textContent = "SALE";
+        qvBadge.className = "bg-red-500 text-white text-[10px] font-bold px-2 py-0.5 rounded w-max mb-1.5 inline-block uppercase";
+        document.getElementById("qv-oldprice").textContent = `Rp ${prod.oldPrice.toLocaleString("id-ID")}`;
+        document.getElementById("qv-oldprice").classList.remove("hidden");
+      } else {
+        qvBadge.textContent = "PREMIUM";
+        qvBadge.className = "bg-primary-600 text-white text-[10px] font-bold px-2 py-0.5 rounded w-max mb-1.5 inline-block uppercase";
+        document.getElementById("qv-oldprice").classList.add("hidden");
+      }
+
+      // Build Sizes Button Grid
+      const sizesContainer = document.getElementById("qv-sizes-container");
+      sizesContainer.innerHTML = prod.sizes.map(size => {
+        return `<button onclick="selectQuickViewSize('${size}')" id="btn-size-${size}" class="w-10 h-10 rounded-xl font-bold text-xs border ${size === selectedQuickViewSize ? 'bg-primary-600 border-primary-600 text-white' : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300'} transition">${size}</button>`;
+      }).join("");
+
+      // Wishlist Button UI Adjustments
+      const isFav = wishlist.includes(prodId);
+      const btnWish = document.getElementById("qv-btn-wish");
+      if (isFav) {
+        btnWish.innerHTML = `<i class="fa-solid fa-heart text-red-500"></i> Hapus dari Wishlist`;
+      } else {
+        btnWish.innerHTML = `<i class="fa-regular fa-heart"></i> Tambah ke Wishlist`;
+      }
+
+      document.getElementById("quickview-modal").classList.remove("hidden");
+    }
+
+    function closeQuickView() {
+      document.getElementById("quickview-modal").classList.add("hidden");
+      selectedQuickViewProduct = null;
+    }
+
+    function selectQuickViewSize(size) {
+      selectedQuickViewSize = size;
+      // update classes
+      selectedQuickViewProduct.sizes.forEach(s => {
+        const btn = document.getElementById(`btn-size-${s}`);
+        if(btn) {
+          if (s === size) {
+            btn.className = "w-10 h-10 rounded-xl font-bold text-xs border bg-primary-600 border-primary-600 text-white transition";
+          } else {
+            btn.className = "w-10 h-10 rounded-xl font-bold text-xs border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 transition";
+          }
+        }
+      });
+    }
+
+    // ----------------- WISHLIST SYSTEM -----------------
+    function toggleWishlistAction() {
+      if (!selectedQuickViewProduct) return;
+      const prodId = selectedQuickViewProduct.id;
+      const idx = wishlist.indexOf(prodId);
+
+      if (idx > -1) {
+        wishlist.splice(idx, 1);
+        showToast("Produk dihapus dari favorit.", "info");
+      } else {
+        wishlist.push(prodId);
+        showToast("Produk ditambahkan ke favorit!", "success");
+      }
+
+      updateBadges();
+      closeQuickView();
+      renderWishlist();
+    }
+
+    function renderWishlist() {
+      const grid = document.getElementById("wishlist-items-grid");
+      const empty = document.getElementById("wishlist-empty");
+
+      if (wishlist.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+
+      empty.classList.add("hidden");
+      const wishlistProducts = products.filter(p => wishlist.includes(p.id));
+
+      grid.innerHTML = wishlistProducts.map(p => {
+        return `
+          <div class="flex items-center gap-4 bg-slate-50 dark:bg-slate-900 p-4 rounded-xl border border-slate-100 dark:border-slate-800">
+            <img src="${p.image}" alt="${p.name}" class="w-16 h-16 rounded-xl object-cover">
+            <div class="flex-1">
+              <h4 class="text-xs font-bold line-clamp-1">${p.name}</h4>
+              <p class="text-xs text-primary-600 font-extrabold mt-1">Rp ${p.price.toLocaleString("id-ID")}</p>
+            </div>
+            <button onclick="removeWishlistItem(${p.id})" class="text-slate-400 hover:text-red-500 p-2"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function removeWishlistItem(id) {
+      wishlist = wishlist.filter(x => x !== id);
+      updateBadges();
+      renderWishlist();
+      showToast("Berhasil menghapus item dari favorit.", "info");
+    }
+
+    // ----------------- CART SYSTEM -----------------
+    function addToCartFromQuickView() {
+      if (!selectedQuickViewProduct) return;
+
+      const existingCartItem = cart.find(item => item.product.id === selectedQuickViewProduct.id && item.selectedSize === selectedQuickViewSize);
+
+      if (existingCartItem) {
+        existingCartItem.quantity++;
+      } else {
+        cart.push({
+          product: selectedQuickViewProduct,
+          quantity: 1,
+          selectedSize: selectedQuickViewSize
+        });
+      }
+
+      updateBadges();
+      closeQuickView();
+      showToast("Produk ditambahkan ke keranjang belanja!", "success");
+    }
+
+    function updateBadges() {
+      const totalQty = cart.reduce((acc, item) => acc + item.quantity, 0);
+      
+      // Update badges
+      document.getElementById("cart-badge").textContent = totalQty;
+      document.getElementById("mob-cart-badge").textContent = totalQty;
+      document.getElementById("wishlist-badge").textContent = wishlist.length;
+
+      if (wishlist.length > 0) {
+        document.getElementById("wishlist-badge").classList.remove("hidden");
+      } else {
+        document.getElementById("wishlist-badge").classList.add("hidden");
+      }
+    }
+
+    function renderCart() {
+      const container = document.getElementById("cart-items-container");
+      const emptyState = document.getElementById("cart-empty-state");
+
+      if (cart.length === 0) {
+        container.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        // Update price summaries to zero
+        document.getElementById("cart-qty-summary").textContent = "0";
+        document.getElementById("cart-subtotal-price").textContent = "Rp 0";
+        document.getElementById("cart-discount-price").textContent = "-Rp 0";
+        document.getElementById("cart-total-price").textContent = "Rp 0";
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+
+      // Render cart lists
+      container.innerHTML = cart.map((item, index) => {
+        return `
+          <div class="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-slate-100 dark:border-slate-800 flex gap-4 items-center justify-between">
+            <div class="flex items-center gap-3">
+              <img src="${item.product.image}" alt="${item.product.name}" class="w-20 h-20 rounded-xl object-cover bg-slate-50">
+              <div>
+                <span class="text-[10px] text-slate-400 capitalize font-medium">${item.product.category}</span>
+                <h4 class="text-xs md:text-sm font-bold text-slate-800 dark:text-slate-100 line-clamp-1">${item.product.name}</h4>
+                <p class="text-[10px] text-slate-400 mt-0.5">Ukuran: <span class="font-bold text-slate-600 dark:text-slate-200">${item.selectedSize}</span></p>
+                <p class="text-xs font-black text-primary-600 dark:text-primary-400 mt-1.5">Rp ${item.product.price.toLocaleString("id-ID")}</p>
+              </div>
+            </div>
+
+            <div class="flex flex-col items-end justify-between gap-3">
+              <button onclick="removeCartItem(${index})" class="text-slate-400 hover:text-red-500 transition text-xs" title="Hapus"><i class="fa-regular fa-trash-can text-base"></i></button>
+              
+              <!-- Quantity selector -->
+              <div class="flex items-center border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden bg-slate-50 dark:bg-slate-900">
+                <button onclick="adjustQty(${index}, -1)" class="px-2.5 py-1 text-xs hover:bg-slate-150 dark:hover:bg-slate-800 font-bold transition">-</button>
+                <span class="px-3 py-1 text-xs font-bold text-center w-8">${item.quantity}</span>
+                <button onclick="adjustQty(${index}, 1)" class="px-2.5 py-1 text-xs hover:bg-slate-150 dark:hover:bg-slate-800 font-bold transition">+</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Calculate totals
+      const subtotal = cart.reduce((acc, item) => acc + (item.product.price * item.quantity), 0);
+      const discount = activePromoDiscount; 
+      const total = Math.max(0, subtotal - discount);
+
+      document.getElementById("cart-qty-summary").textContent = cart.reduce((acc, item) => acc + item.quantity, 0);
+      document.getElementById("cart-subtotal-price").textContent = `Rp ${subtotal.toLocaleString("id-ID")}`;
+      document.getElementById("cart-discount-price").textContent = `-Rp ${discount.toLocaleString("id-ID")}`;
+      document.getElementById("cart-total-price").textContent = `Rp ${total.toLocaleString("id-ID")}`;
+    }
+
+    function adjustQty(index, amt) {
+      cart[index].quantity += amt;
+      if (cart[index].quantity <= 0) {
+        cart.splice(index, 1);
+        showToast("Item dihapus dari keranjang.", "info");
+      }
+      updateBadges();
+      renderCart();
+    }
+
+    function removeCartItem(index) {
+      cart.splice(index, 1);
+      updateBadges();
+      renderCart();
+      showToast("Item berhasil dihapus.", "info");
+    }
+
+    // ----------------- CHECKOUT FLOW -----------------
+    function proceedToCheckout() {
+      if (cart.length === 0) {
+        showToast("Keranjang Anda masih kosong", "error");
+        return;
+      }
+      if (!isUserLoggedIn) {
+        showToast("Silakan login akun terlebih dahulu.", "info");
+        openLoginModal();
+        return;
+      }
+
+      // Populate Checkout Details
+      const listContainer = document.getElementById("checkout-items-list");
+      listContainer.innerHTML = cart.map(item => {
+        return `
+          <div class="flex items-center justify-between gap-4 text-xs">
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-slate-500">${item.quantity}x</span>
+              <p class="font-semibold text-slate-700 dark:text-slate-300 truncate max-w-[150px]">${item.product.name}</p>
+            </div>
+            <span class="font-bold text-slate-800 dark:text-white">Rp ${(item.product.price * item.quantity).toLocaleString("id-ID")}</span>
+          </div>
+        `;
+      }).join("");
+
+      const subtotal = cart.reduce((acc, item) => acc + (item.product.price * item.quantity), 0);
+      const ongkir = 15000;
+      const discount = activePromoDiscount;
+      const total = Math.max(0, subtotal + ongkir - discount);
+
+      document.getElementById("co-subtotal").textContent = `Rp ${subtotal.toLocaleString("id-ID")}`;
+      document.getElementById("co-diskon").textContent = `-Rp ${discount.toLocaleString("id-ID")}`;
+      document.getElementById("co-total").textContent = `Rp ${total.toLocaleString("id-ID")}`;
+
+      // Reset payment visual choice layout to BCA/Transfer Bank by default on entering
+      selectPaymentMethod('Transfer Bank');
+
+      navigateTo('checkout');
+    }
+
+    function submitOrder() {
+      if (!isUserLoggedIn) {
+        showToast("Silakan masuk ke akun Anda terlebih dahulu.", "error");
+        openLoginModal();
+        return;
+      }
+
+      const name = document.getElementById("co-name").value.trim();
+      const phone = document.getElementById("co-phone").value.trim();
+      const address = document.getElementById("co-address").value.trim();
+      const paymentMethod = document.querySelector('input[name="payment-method"]:checked').value;
+
+      if (!name || !phone || !address) {
+        showToast("Harap lengkapi semua bidang pengiriman!", "error");
+        return;
+      }
+
+      const subtotal = cart.reduce((acc, item) => acc + (item.product.price * item.quantity), 0);
+      const ongkir = 15000;
+      const discount = activePromoDiscount;
+      const finalTotal = Math.max(0, subtotal + ongkir - discount);
+
+      const orderId = "NEXA-" + Math.floor(10000 + Math.random() * 90000);
+
+      // Get exact formatted transaction date
+      const today = new Date();
+      const formattedDate = today.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+
+      // Create new Order History with deep-copied structured item list
+      const newOrder = {
+        id: orderId,
+        date: formattedDate,
+        items: cart.map(i => ({ 
+          name: i.product.name, 
+          qty: i.quantity, 
+          price: i.product.price,
+          size: i.selectedSize || "All Size"
+        })),
+        subtotal: subtotal,
+        ongkir: ongkir,
+        discount: discount,
+        total: finalTotal,
+        status: "Diproses"
+      };
+
+      orders.unshift(newOrder); // Add to beginning of history list
+
+      // Clear Cart
+      cart = [];
+      updateBadges();
+      
+      showToast(`Pesanan ${orderId} Berhasil Dibuat!`, "success");
+
+      // Reset coupon discount values
+      activePromoDiscount = 0;
+      activePromoCode = "";
+      const statusLabel = document.getElementById("promo-status");
+      if (statusLabel) statusLabel.classList.add("hidden");
+      const promoInput = document.getElementById("cart-promo-input");
+      if (promoInput) promoInput.value = "";
+      
+      // Auto redirect to profile -> Order history tab
+      navigateTo('profile', 'orders-tab');
+    }
+
+    // ----------------- PROFILE TAB SYSTEM -----------------
+    function switchProfileTab(tabName) {
+      document.querySelectorAll(".profile-sub-tab").forEach(sub => sub.classList.add("hidden"));
+      document.getElementById(`sub-profile-${tabName}`).classList.remove("hidden");
+
+      document.querySelectorAll("[id^='tab-']").forEach(t => {
+        t.className = "flex items-center gap-3 text-sm font-medium px-4 py-3 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-900/30 w-full text-left";
+      });
+
+      const activeTabBtn = document.getElementById(`tab-${tabName}`);
+      if (activeTabBtn) {
+        activeTabBtn.className = "flex items-center gap-3 text-sm font-semibold px-4 py-3 rounded-xl text-primary-600 bg-primary-50 dark:bg-slate-900/50 w-full text-left";
+      }
+
+      if (tabName === 'wishlist-tab') {
+        renderWishlist();
+      } else if (tabName === 'orders-tab') {
+        renderOrderHistory();
+      }
+    }
+
+    function renderOrderHistory() {
+      const container = document.getElementById("order-history-list");
+      if (orders.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">Anda belum memiliki riwayat transaksi.</p>`;
+        return;
+      }
+
+      container.innerHTML = orders.map(order => {
+        const itemsList = order.items.map(i => `
+          <div class="flex justify-between items-center text-xs text-slate-600 dark:text-slate-300 py-1">
+            <span>
+              ${i.name} (x${i.qty}) 
+              ${i.size ? `<span class="text-[9px] bg-slate-100 dark:bg-slate-800 text-slate-500 px-1.5 py-0.5 rounded ml-1 font-bold">Size: ${i.size}</span>` : ''}
+            </span>
+            <span class="font-semibold text-slate-700 dark:text-slate-200">Rp ${(i.price * i.qty).toLocaleString("id-ID")}</span>
+          </div>
+        `).join("");
+        
+        const statusColors = {
+          "Diproses": "bg-yellow-100 dark:bg-yellow-950/40 text-yellow-600 dark:text-yellow-400",
+          "Dikirim": "bg-blue-100 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400",
+          "Selesai": "bg-green-100 dark:bg-green-950/40 text-green-600 dark:text-green-400"
+        };
+
+        const subtotal = order.subtotal || order.items.reduce((acc, i) => acc + (i.price * i.qty), 0);
+        const ongkir = order.ongkir !== undefined ? order.ongkir : 15000;
+        const discount = order.discount || 0;
+
+        return `
+          <div class="border border-slate-200 dark:border-slate-700/80 p-4 rounded-2xl space-y-3 bg-white dark:bg-slate-800">
+            <div class="flex justify-between items-center">
+              <div>
+                <p class="text-[10px] text-slate-400">Order ID & Tanggal</p>
+                <p class="text-xs font-bold text-slate-700 dark:text-slate-200">${order.id} <span class="font-normal text-slate-400 ml-2">${order.date}</span></p>
+              </div>
+              <span class="text-[10px] font-bold px-2.5 py-1 rounded-full ${statusColors[order.status] || 'bg-slate-100 text-slate-600'}">${order.status}</span>
+            </div>
+            
+            <!-- Item List with detailed size and dynamic price snapshot -->
+            <div class="border-t border-b border-slate-100 dark:border-slate-800 py-2 divide-y divide-slate-100/50 dark:divide-slate-800/50">
+              ${itemsList}
+            </div>
+
+            <!-- Cost calculation breakdown details -->
+            <div class="text-[10px] text-slate-400 flex flex-wrap gap-x-3 gap-y-1">
+              <span>Subtotal: Rp ${subtotal.toLocaleString("id-ID")}</span>
+              <span>•</span>
+              <span>Ongkir: Rp ${ongkir.toLocaleString("id-ID")}</span>
+              ${discount > 0 ? `<span>•</span><span class="text-green-500 font-semibold">Diskon: -Rp ${discount.toLocaleString("id-ID")}</span>` : ''}
+            </div>
+
+            <div class="flex justify-between items-center text-xs pt-1">
+              <div>
+                <p class="text-[10px] text-slate-400">Total Pembayaran</p>
+                <p class="font-bold text-primary-600 dark:text-primary-400 text-sm">Rp ${order.total.toLocaleString("id-ID")}</p>
+              </div>
+              <div class="flex gap-2">
+                <button onclick="copyPromoCode('${order.id}')" class="text-[10px] bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 px-3 py-1.5 rounded-lg hover:bg-primary-600 hover:text-white transition font-medium">Salin ID</button>
+                <button onclick="deleteOrder('${order.id}')" class="text-[10px] bg-red-50 dark:bg-red-950/20 text-red-600 dark:text-red-400 px-3 py-1.5 rounded-lg hover:bg-red-600 hover:text-white transition font-medium flex items-center gap-1">
+                  <i class="fa-solid fa-trash text-[9px]"></i> Hapus
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Fungsi untuk menghapus pesanan dari riwayat transaksi
+    function deleteOrder(orderId) {
+      orders = orders.filter(order => order.id !== orderId);
+      renderOrderHistory();
+      showToast(`Riwayat pesanan ${orderId} telah dihapus.`, "info");
+    }
+
+    function saveProfileChanges() {
+      const name = document.getElementById("user-info-name").value;
+      const email = document.getElementById("user-info-email").value;
+
+      document.getElementById("profile-name").textContent = name;
+      document.getElementById("profile-email").textContent = email;
+      document.getElementById("header-username").textContent = name;
+
+      showToast("Perubahan profil berhasil disimpan!", "success");
+    }
+
+    // Simulated Avatar Rotation
+    function changeAvatar() {
+      const avatars = [
+        "Foto Profile.png",
+        "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80",
+        "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80",
+        "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80",
+        "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&q=80"
+      ];
+      const randomAvatar = avatars[Math.floor(Math.random() * avatars.length)];
+      
+      document.getElementById("profile-avatar").src = randomAvatar;
+      document.getElementById("header-avatar").src = randomAvatar;
+      
+      showToast("Foto profil diperbarui!", "success");
+    }
+
+    // ----------------- ORDER TRACKING MODULE -----------------
+    function trackOrderAction() {
+      const val = document.getElementById("tracking-input").value.trim().toUpperCase();
+      const resContainer = document.getElementById("tracking-result");
+
+      if (!val) {
+        showToast("Masukkan Order ID terlebih dahulu!", "error");
+        return;
+      }
+
+      // Memeriksa keberadaan Order ID di dalam database array orders saat ini
+      const existingOrder = orders.find(o => o.id.toUpperCase() === val);
+
+      if (existingOrder) {
+        document.getElementById("tr-id").textContent = existingOrder.id;
+        document.getElementById("tr-status").textContent = existingOrder.status;
+
+        // Visual warna label berdasarkan status sebenarnya
+        const statusColors = {
+          "Diproses": "text-yellow-600 dark:text-yellow-400",
+          "Dikirim": "text-blue-600 dark:text-blue-400",
+          "Selesai": "text-green-600 dark:text-green-400"
+        };
+        document.getElementById("tr-status").className = `text-xs font-extrabold ${statusColors[existingOrder.status] || 'text-slate-500'}`;
+
+        // Inject order items details inside tracking to resolve discrepancy bugs
+        const itemsListContainer = document.getElementById("tr-items-list");
+        if (itemsListContainer) {
+          itemsListContainer.innerHTML = existingOrder.items.map(i => `
+            <div class="flex justify-between text-xs text-slate-600 dark:text-slate-300">
+              <span>
+                ${i.name} (x${i.qty}) 
+                ${i.size ? `<span class="text-[9px] bg-slate-200 dark:bg-slate-850 text-slate-500 px-1 py-0.5 rounded ml-1 font-bold">Size: ${i.size}</span>` : ''}
+              </span>
+              <span class="font-semibold text-slate-700 dark:text-slate-200">Rp ${(i.price * i.qty).toLocaleString("id-ID")}</span>
+            </div>
+          `).join("");
+        }
+
+        const totalPayContainer = document.getElementById("tr-total-pay");
+        if (totalPayContainer) {
+          totalPayContainer.textContent = `Rp ${existingOrder.total.toLocaleString("id-ID")}`;
+        }
+
+        // Mengatur alur timeline secara dinamis berdasarkan status asli pesanan tersebut
+        const timelineContainer = document.querySelector("#tracking-result .relative.pl-6");
+        const orderDate = existingOrder.date;
+        
+        if (existingOrder.status === "Diproses") {
+          timelineContainer.innerHTML = `
+            <div class="relative">
+              <span class="absolute -left-[31px] top-1 w-4 h-4 bg-primary-600 rounded-full flex items-center justify-center text-white text-[8px]"><i class="fa-solid fa-check"></i></span>
+              <p class="font-bold text-slate-700 dark:text-slate-200">Pesanan berhasil diproses & dikemas</p>
+              <p class="text-[10px] text-slate-400">${orderDate}, 11:00 WIB</p>
+            </div>
+          `;
+        } else if (existingOrder.status === "Dikirim") {
+          timelineContainer.innerHTML = `
+            <div class="relative">
+              <span class="absolute -left-[31px] top-1 w-4 h-4 bg-primary-600 rounded-full flex items-center justify-center text-white text-[8px]"><i class="fa-solid fa-check"></i></span>
+              <p class="font-bold text-slate-700 dark:text-slate-200">Kurir sedang menuju alamat tujuan</p>
+              <p class="text-[10px] text-slate-400">${orderDate}, 14:20 WIB</p>
+            </div>
+            <div class="relative flex flex-col pt-4">
+              <span class="absolute -left-[31px] top-5 w-4 h-4 bg-primary-300 rounded-full flex items-center justify-center text-white text-[8px]"><i class="fa-solid fa-check"></i></span>
+              <p class="font-bold text-slate-700 dark:text-slate-200">Paket diserahkan ke J&T Express</p>
+              <p class="text-[10px] text-slate-400">${orderDate}, 09:12 WIB</p>
+            </div>
+          `;
+        } else { // Selesai
+          timelineContainer.innerHTML = `
+            <div class="relative">
+              <span class="absolute -left-[31px] top-1 w-4 h-4 bg-green-500 rounded-full flex items-center justify-center text-white text-[8px]"><i class="fa-solid fa-check"></i></span>
+              <p class="font-bold text-slate-700 dark:text-slate-200">Pesanan Selesai / Diterima</p>
+              <p class="text-[10px] text-slate-400">${orderDate}, 17:30 WIB</p>
+            </div>
+            <div class="relative flex flex-col pt-4">
+              <span class="absolute -left-[31px] top-5 w-4 h-4 bg-primary-300 rounded-full flex items-center justify-center text-white text-[8px]"><i class="fa-solid fa-check"></i></span>
+              <p class="font-bold text-slate-700 dark:text-slate-200">Paket telah sampai di kota tujuan</p>
+              <p class="text-[10px] text-slate-400">${orderDate}, 12:00 WIB</p>
+            </div>
+          `;
+        }
+
+        resContainer.classList.remove("hidden");
+        showToast("Data pelacakan ditemukan!", "success");
+      } else {
+        resContainer.classList.add("hidden");
+        showToast("Order ID tidak terdaftar atau telah dihapus dari sistem.", "error");
+      }
+    }
+
+    // ----------------- CUSTOM THEME MANAGER (DARK MODE) -----------------
+    function toggleDarkMode() {
+      const html = document.documentElement;
+      const icon = document.getElementById("dark-mode-icon");
+
+      if (html.classList.contains("dark")) {
+        html.classList.remove("dark");
+        icon.className = "fa-solid fa-moon text-lg";
+        showToast("Mode Terang Aktif", "info");
+      } else {
+        html.classList.add("dark");
+        icon.className = "fa-solid fa-sun text-lg text-amber-400";
+        showToast("Mode Gelap Aktif", "info");
+      }
+    }
+
+    // ----------------- AUTHENTICATION SIMULATOR -----------------
+    function openLoginModal() {
+      document.getElementById("login-modal").classList.remove("hidden");
+    }
+
+    function closeLoginModal() {
+      document.getElementById("login-modal").classList.add("hidden");
+    }
+
+    // ----------------- TOGGLE AUTH MODE -----------------
+    function toggleAuthMode() {
+      const title = document.getElementById("auth-title");
+      const sub = document.getElementById("auth-subtitle");
+      const btn = document.getElementById("auth-btn-submit");
+      const toggle = document.getElementById("auth-toggle-desc");
+
+      if (title.textContent === "Selamat Datang Kembali") {
+        title.textContent = "Daftar Akun Baru";
+        sub.textContent = "Lengkapi form pendaftaran untuk berbelanja fleksibel.";
+        btn.textContent = "Daftar Sekarang";
+        toggle.innerHTML = `Sudah punya akun? <span onclick="toggleAuthMode()" class="text-primary-600 font-bold cursor-pointer hover:underline">Masuk Di Sini</span>`;
+      } else {
+        title.textContent = "Selamat Datang Kembali";
+        sub.textContent = "Masuk untuk menikmati pengalaman belanja terbaik.";
+        btn.textContent = "Masuk Akun";
+        toggle.innerHTML = `Belum punya akun? <span onclick="toggleAuthMode()" class="text-primary-600 font-bold cursor-pointer hover:underline">Daftar Sekarang</span>`;
+      }
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById("auth-email").value;
+      
+      // Simulated Auth
+      isUserLoggedIn = true;
+      closeLoginModal();
+      updateAuthHeaderState();
+      
+      // Update UI displays from input email
+      const name = email.split('@')[0];
+      const capitalized = name.charAt(0).toUpperCase() + name.slice(1);
+      
+      document.getElementById("user-info-name").value = capitalized;
+      document.getElementById("user-info-email").value = email;
+      document.getElementById("profile-name").textContent = capitalized;
+      document.getElementById("profile-email").textContent = email;
+      document.getElementById("header-username").textContent = capitalized;
+
+      showToast(`Selamat datang, ${capitalized}!`, "success");
+    }
+
+    function updateAuthHeaderState() {
+      const btnHeader = document.getElementById("btn-login-header");
+      const userProfile = document.getElementById("user-profile-header");
+
+      if (isUserLoggedIn) {
+        btnHeader.classList.add("hidden");
+        userProfile.classList.remove("hidden");
+      } else {
+        btnHeader.classList.remove("hidden");
+        userProfile.classList.add("hidden");
+      }
+    }
+
+    function logoutAction() {
+      isUserLoggedIn = false;
+      updateAuthHeaderState();
+      navigateTo('home');
+      showToast("Berhasil keluar dari akun.", "info");
+    }
+  </script>
+</body>
+</html>
